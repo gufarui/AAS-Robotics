@@ -1,0 +1,23 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+.venv/
+.cache/
+.ipynb_checkpoints/
+
+# Model weights and large outputs. Note their location in the experiment record.
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Local experiment tracking directories
+wandb/
+mlruns/
+lightning_logs/
+
+# Manuscript: kept in Overleaf and locally, not public until the authors agree
+paper/

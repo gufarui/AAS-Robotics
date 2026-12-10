@@ -1,0 +1,102 @@
+Loaded property file: file:application.properties
+Loaded property file: jar:nested:/application/basyxExecutable.jar/!BOOT-INF/classes/!/application.properties
+  ____           _____              
+ |  _ \         / ____|             
+ | |_) |  __ _ | (___   _   _ __  __
+ |  _ <  / _` | \___ \ | | | |\ \/ /
+ | |_) || (_| | ____) || |_| | >  < 
+ |____/  \__,_||_____/  \__, |/_/\_\
+======================== __/ |======      
+AAS Environment         |___/                  
+2.0.0-PREVIEW
+
+2026-12-10T18:41:37.329Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.c.AasEnvironmentComponent      : Starting AasEnvironmentComponent v2.0.0-milestone-15 using Java 17.0.19 with PID 1 (/application/basyxExecutable.jar started by nobody in /application)
+2026-12-10T18:41:37.332Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.c.AasEnvironmentComponent      : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T18:41:38.198Z  INFO 1 --- [AAS Environment] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2026-12-10T18:41:38.214Z  INFO 1 --- [AAS Environment] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 12 ms. Found 0 MongoDB repository interfaces.
+2026-12-10T18:41:38.556Z  INFO 1 --- [AAS Environment] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-12-10T18:41:38.563Z  INFO 1 --- [AAS Environment] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-10T18:41:38.563Z  INFO 1 --- [AAS Environment] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
+2026-12-10T18:41:38.576Z  INFO 1 --- [AAS Environment] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1175 ms
+2026-12-10T18:41:38.664Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.c.AasEnvironmentFeaturePrinter : -------------------- Aas Environment Features: --------------------
+2026-12-10T18:41:38.664Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.c.AasEnvironmentFeaturePrinter : ----------------------------------------------------------------- 
+2026-12-10T18:41:39.351Z  INFO 1 --- [AAS Environment] [           main] a.p.AasEnvironmentPreconfigurationLoader : Scanning for preconfigured AAS Environments
+2026-12-10T18:41:39.356Z  INFO 1 --- [AAS Environment] [           main] a.p.AasEnvironmentPreconfigurationLoader : Found 1 preconfigured AAS environments
+2026-12-10T18:41:39.356Z  INFO 1 --- [AAS Environment] [           main] a.p.AasEnvironmentPreconfigurationLoader : Loading AAS Environment (0/1) from file 'humanoid-cases.aasx'
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:UnitreeG1 was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:UnitreeR1 was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:GR00T_N1_7_G1_AppleToPlate was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:IsaacLabArena_G1_WBC was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:G1_GR00T_AppleToPlate_Sim was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:XSoma_R1_Dex1_LegPolicy was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:XSoma_RandomArmTrajectories was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:Unitree_XRTeleoperate_R1A5_ArmIK was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:UnifoLM_WLA_1_0_Base was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:R1_Dex1Rigid_XSomaEval_Sim was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:R1_Dex1_HeadCam_Physical was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:GEAR_SONIC was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:G1_SONIC_Physical was successful!
+2026-12-10T18:41:39.512Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading shell urn:aas-robotics:aas:G1_SONIC_Sim was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:UnitreeG1/sm/Nameplate was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:UnitreeR1/sm/Nameplate was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:GR00T_N1_7_G1_AppleToPlate/sm/EmbodimentInterface was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:GR00T_N1_7_G1_AppleToPlate/sm/SoftwareProvenance was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:GR00T_N1_7_G1_AppleToPlate/sm/SoftwareNameplate was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:IsaacLabArena_G1_WBC/sm/SoftwareNameplate was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:IsaacLabArena_G1_WBC/sm/EmbodimentInterface was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:IsaacLabArena_G1_WBC/sm/SoftwareProvenance was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:G1_GR00T_AppleToPlate_Sim/sm/HumanoidConfiguration was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:G1_GR00T_AppleToPlate_Sim/sm/CapabilityEvidence was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:G1_GR00T_AppleToPlate_Sim/sm/HierarchicalStructures was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:G1_GR00T_AppleToPlate_Sim/sm/CapabilityDescription was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:XSoma_R1_Dex1_LegPolicy/sm/SoftwareProvenance was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:XSoma_R1_Dex1_LegPolicy/sm/EmbodimentInterface was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:XSoma_R1_Dex1_LegPolicy/sm/SoftwareNameplate was successful!
+2026-12-10T18:41:39.513Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:XSoma_RandomArmTrajectories/sm/EmbodimentInterface was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:XSoma_RandomArmTrajectories/sm/SoftwareNameplate was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:XSoma_RandomArmTrajectories/sm/SoftwareProvenance was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:Unitree_XRTeleoperate_R1A5_ArmIK/sm/EmbodimentInterface was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:Unitree_XRTeleoperate_R1A5_ArmIK/sm/SoftwareNameplate was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:Unitree_XRTeleoperate_R1A5_ArmIK/sm/SoftwareProvenance was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:UnifoLM_WLA_1_0_Base/sm/SoftwareProvenance was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:UnifoLM_WLA_1_0_Base/sm/EmbodimentInterface was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:UnifoLM_WLA_1_0_Base/sm/SoftwareNameplate was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:R1_Dex1Rigid_XSomaEval_Sim/sm/CapabilityEvidence was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:R1_Dex1Rigid_XSomaEval_Sim/sm/CapabilityDescription was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:R1_Dex1Rigid_XSomaEval_Sim/sm/HierarchicalStructures was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:R1_Dex1Rigid_XSomaEval_Sim/sm/HumanoidConfiguration was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:R1_Dex1_HeadCam_Physical/sm/CapabilityDescription was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:R1_Dex1_HeadCam_Physical/sm/HumanoidConfiguration was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:R1_Dex1_HeadCam_Physical/sm/HierarchicalStructures was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:GEAR_SONIC/sm/EmbodimentInterface was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:GEAR_SONIC/sm/SoftwareProvenance was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:GEAR_SONIC/sm/SoftwareNameplate was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:G1_SONIC_Physical/sm/HierarchicalStructures was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:G1_SONIC_Physical/sm/CapabilityDescription was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:G1_SONIC_Physical/sm/HumanoidConfiguration was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:G1_SONIC_Physical/sm/CapabilityEvidence was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:G1_SONIC_Sim/sm/CapabilityEvidence was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:G1_SONIC_Sim/sm/HumanoidConfiguration was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:G1_SONIC_Sim/sm/CapabilityDescription was successful!
+2026-12-10T18:41:39.514Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.base.DefaultAASEnvironment     : Uploading submodel urn:aas-robotics:aas:G1_SONIC_Sim/sm/HierarchicalStructures was successful!
+2026-12-10T18:41:39.515Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.c.AasRepositoryFeaturePrinter  : -------------------- Aas Repository Features: --------------------
+2026-12-10T18:41:39.515Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.c.AasRepositoryFeaturePrinter  : ----------------------------------------------------------------- 
+2026-12-10T18:41:39.516Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.c.AasServiceFeaturePrinter     : ------------------ Aas Service Found Features: ------------------ 
+2026-12-10T18:41:39.516Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.c.AasServiceFeaturePrinter     : ----------------------------------------------------------------- 
+2026-12-10T18:41:39.516Z  INFO 1 --- [AAS Environment] [           main] d.b.s.c.SubmodelRepositoryFeaturePrinter : -------------------- Submodel Repository Features: --------------------
+2026-12-10T18:41:39.516Z  INFO 1 --- [AAS Environment] [           main] d.b.s.c.SubmodelRepositoryFeaturePrinter : BaSyxFeature SubmodelRepository Operation Delegation is enabled: true
+2026-12-10T18:41:39.516Z  INFO 1 --- [AAS Environment] [           main] d.b.s.c.SubmodelRepositoryFeaturePrinter : ----------------------------------------------------------------- 
+2026-12-10T18:41:39.516Z  INFO 1 --- [AAS Environment] [           main] .e.d.b.s.c.SubmodelServiceFeaturePrinter : ------------------ Submodel Service Found Features: ------------------ 
+2026-12-10T18:41:39.517Z  INFO 1 --- [AAS Environment] [           main] .e.d.b.s.c.SubmodelServiceFeaturePrinter : ----------------------------------------------------------------- 
+2026-12-10T18:41:39.517Z  INFO 1 --- [AAS Environment] [           main] nceptDescriptionRepositoryFeaturePrinter : -------------------- Concept Description Repository Features: --------------------
+2026-12-10T18:41:39.517Z  INFO 1 --- [AAS Environment] [           main] nceptDescriptionRepositoryFeaturePrinter : ----------------------------------------------------------------- 
+2026-12-10T18:41:39.936Z  INFO 1 --- [AAS Environment] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-10T18:41:39.967Z  INFO 1 --- [AAS Environment] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-12-10T18:41:39.976Z  INFO 1 --- [AAS Environment] [           main] o.e.d.b.a.c.AasEnvironmentComponent      : Started AasEnvironmentComponent in 3.136 seconds (process running for 3.584)
+2026-12-10T18:41:39.994Z  WARN 1 --- [AAS Environment] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-10T18:41:39.994Z  WARN 1 --- [AAS Environment] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-10T18:41:41.457Z  INFO 1 --- [AAS Environment] [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-10T18:41:41.457Z  INFO 1 --- [AAS Environment] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-10T18:41:41.458Z  INFO 1 --- [AAS Environment] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-10T18:41:42.999Z  WARN 1 --- [AAS Environment] [nio-8081-exec-2] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: AasRepositoryHTTPApi#getAllAssetAdministrationShells(List, String, Integer, Base64UrlEncodedCursor)
+2026-12-10T18:41:43.255Z  WARN 1 --- [AAS Environment] [nio-8081-exec-5] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: SubmodelRepositoryHTTPApi#patchSubmodelByIdValueOnly(Base64UrlEncodedIdentifier, List, String)

@@ -1,0 +1,13 @@
+[project]
+name = "humanoid-aas"
+version = "0.2.0"
+description = "AAS model for humanoid robot configurations, capabilities and evidence"
+requires-python = ">=3.10"
+dependencies = ["basyx-python-sdk==2.2.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

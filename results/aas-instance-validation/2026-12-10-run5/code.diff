@@ -1,0 +1,139 @@
+diff --git a/experiments/aas-instance-validation/run.py b/experiments/aas-instance-validation/run.py
+index 6d16f20..f72884b 100644
+--- a/experiments/aas-instance-validation/run.py
++++ b/experiments/aas-instance-validation/run.py
+@@ -23,8 +23,8 @@ sys.path.insert(0, str(ROOT / "tests"))
+ from humanoid_aas import io, schema  # noqa: E402
+ from humanoid_aas.builder import build  # noqa: E402
+ from humanoid_aas.cases import common, g1_gr00t, g1_sonic, r1_xsoma  # noqa: E402
+-from humanoid_aas.query import Store, check_interface, query  # noqa: E402
+-from test_cases import INTERFACES, QUERIES  # noqa: E402
++from humanoid_aas.query import Store, check_interface, declaration_check, query  # noqa: E402
++from test_cases import DECLARATION_ONLY, INTERFACES, QUERIES  # noqa: E402
+ 
+ CASES = {
+     "C1 G1 + GR00T (VLA + WBC, sim)": [common.G1_ID] + [s["id"] for s in g1_gr00t.SHELLS],
+@@ -45,6 +45,8 @@ def run_queries(store: Store) -> dict:
+             "id": qid, "task": req.task, "configuration": req.configuration.rsplit(":", 1)[-1],
+             "environment": req.environment, "conditions": req.conditions,
+             "expected": expected, "verdict": a.verdict, "notes": a.notes,
++            "declaration_only": declaration_check(store, req),
++            "declaration_only_expected": DECLARATION_ONLY.get(qid, "ACCEPTED"),
+             "records": [{"record": r.record, "verdict": r.verdict, "mismatches": r.mismatches,
+                          "gaps": r.gaps, "outcome": r.outcome, "source": r.source} for r in a.records],
+             "components": [{"task": c.request.task, "verdict": c.verdict} for c in a.components],
+@@ -132,9 +134,18 @@ def main() -> None:
+     def agree(block):
+         return sum(q["verdict"] == q["expected"] for q in block["queries"] + block["interfaces"]), \
+             len(block["queries"]) + len(block["interfaces"])
+-    results["summary"] = {"aasx_readback": "%d/%d" % agree(results["aasx_readback"])}
++    def baseline(block):
++        q = block["queries"]
++        accepted = [x["id"] for x in q if x["declaration_only"] == "ACCEPTED"]
++        return {"as_expected": "%d/%d" % (sum(x["declaration_only"] == x["declaration_only_expected"] for x in q), len(q)),
++                "accepted": accepted,
++                "accepted_without_full_evidence": [x["id"] for x in q
++                                                   if x["id"] in accepted and x["verdict"] != "EVIDENCED"]}
++    results["summary"] = {"aasx_readback": "%d/%d" % agree(results["aasx_readback"]),
++                          "declaration_only_aasx": baseline(results["aasx_readback"])}
+     if args.basyx:
+         results["summary"]["basyx"] = "%d/%d" % agree(results["basyx"])
++        results["summary"]["declaration_only_basyx"] = baseline(results["basyx"])
+         same = [a["verdict"] == c["verdict"] for a, c in zip(
+             results["aasx_readback"]["queries"] + results["aasx_readback"]["interfaces"],
+             results["basyx"]["queries"] + results["basyx"]["interfaces"])]
+diff --git a/src/humanoid_aas/query.py b/src/humanoid_aas/query.py
+index 80b06b0..8a902c8 100644
+--- a/src/humanoid_aas/query.py
++++ b/src/humanoid_aas/query.py
+@@ -258,6 +258,29 @@ def check_record(s: Store, rec_sm: str, rec, req: Request, cap: OfferedCapabilit
+                        mism, gaps, outcome, src)
+ 
+ 
++def _outside(cap: OfferedCapability, req: Request) -> list[str]:
++    outside = []
++    for key, want in req.conditions.items():
++        iri = schema.CONCEPTS[key][0]
++        if iri in cap.ranges and isinstance(want, (int, float)):
++            lo, hi = cap.ranges[iri]
++            if (lo is not None and want < lo) or (hi is not None and want > hi):
++                outside.append(f"{key}={want} outside declared range [{lo}, {hi}]")
++    return outside
++
++
++def declaration_check(s: Store, req: Request) -> str:
++    """Comparison point: what matching against declared capabilities alone answers.
++
++    ACCEPTED when the configuration offers a capability of the task class and every requested
++    value lies in its declared range, otherwise NOT_OFFERED or OUTSIDE_DECLARED_RANGE. Evidence
++    records, environment kind and software versions are not consulted."""
++    caps = [c for c in offered_capabilities(s, req.configuration) if c.task == schema.TASKS[req.task]]
++    if not caps:
++        return "NOT_OFFERED"
++    return "OUTSIDE_DECLARED_RANGE" if _outside(caps[0], req) else "ACCEPTED"
++
++
+ def query(s: Store, req: Request, _depth: int = 0) -> Answer:
+     caps = [c for c in offered_capabilities(s, req.configuration) if c.task == schema.TASKS[req.task]]
+     if not caps:
+@@ -266,13 +289,7 @@ def query(s: Store, req: Request, _depth: int = 0) -> Answer:
+     notes = []
+     if len(caps) > 1:   # the query assumes one offered capability per task class and configuration
+         notes.append(f"{len(caps)} offered capabilities of this task class; the first is used")
+-    outside = []
+-    for key, want in req.conditions.items():
+-        iri = schema.CONCEPTS[key][0]
+-        if iri in cap.ranges and isinstance(want, (int, float)):
+-            lo, hi = cap.ranges[iri]
+-            if (lo is not None and want < lo) or (hi is not None and want > hi):
+-                outside.append(f"{key}={want} outside declared range [{lo}, {hi}]")
++    outside = _outside(cap, req)
+     checks = [check_record(s, sm_id, rec, req, cap) for sm_id, rec in evidence_records(s)
+               if value(rec, "Task")[0] == schema.TASKS[req.task]]
+     order = {"match": 0, "match_incomplete": 1, "mismatch": 2}
+diff --git a/tests/test_cases.py b/tests/test_cases.py
+index 9ddc898..81fd9e5 100644
+--- a/tests/test_cases.py
++++ b/tests/test_cases.py
+@@ -9,6 +9,10 @@ and the interface check compares declared representations. Q10 now targets the C
+ configuration; Q13, Q14 are new; I4 and I7 become INCOMPATIBLE (relative vs absolute poses).
+ The same day the project lead decided that payload is a continuous quantity tested from 0 to 3 kg
+ (no box and 0.5-3 kg boxes), so the C2a range is 0-3 kg again and Q13 expects EVIDENCED (run 4).
++
++Added 2026-12-10 before running (run 5): the declaration-only comparison point. Its expected answers
++follow from the offered capabilities and declared ranges alone: NOT_OFFERED for Q3 and Q11,
++OUTSIDE_DECLARED_RANGE for Q6, ACCEPTED for the other eleven.
+ """
+ 
+ import tempfile
+@@ -19,7 +23,7 @@ import pytest
+ from humanoid_aas import io
+ from humanoid_aas.builder import SchemaViolation, build
+ from humanoid_aas.cases import common, g1_gr00t, g1_sonic, r1_xsoma
+-from humanoid_aas.query import Request, Store, check_interface, query
++from humanoid_aas.query import Request, Store, check_interface, declaration_check, query
+ 
+ C1 = g1_gr00t.CONFIG_ID
+ C2A = r1_xsoma.C2A_ID
+@@ -49,6 +53,8 @@ QUERIES = [
+     ("Q14", Request("WholeBodyMotionTracking", C3, "simulation"), "EVIDENCE_MISMATCH"),
+ ]
+ 
++DECLARATION_ONLY = {"Q3": "NOT_OFFERED", "Q11": "NOT_OFFERED", "Q6": "OUTSIDE_DECLARED_RANGE"}
++
+ INTERFACES = [
+     ("I1", g1_gr00t.GR00T_ID, C2B, "task-policy", "INCOMPATIBLE"),
+     ("I2", r1_xsoma.XSOMA_ID, C2B, None, "COMPATIBLE"),
+@@ -76,6 +82,12 @@ def test_query(stores, which, qid, req, expected):
+     assert query(stores[which], req).verdict == expected
+ 
+ 
++@pytest.mark.parametrize("which", ["memory", "aasx"])
++@pytest.mark.parametrize("qid,req,expected", QUERIES, ids=[q[0] for q in QUERIES])
++def test_declaration_only(stores, which, qid, req, expected):
++    assert declaration_check(stores[which], req) == DECLARATION_ONLY.get(qid, "ACCEPTED")
++
++
+ @pytest.mark.parametrize("which", ["memory", "aasx"])
+ @pytest.mark.parametrize("iid,sw,cfg,role,expected", INTERFACES, ids=[i[0] for i in INTERFACES])
+ def test_interface(stores, which, iid, sw, cfg, role, expected):
