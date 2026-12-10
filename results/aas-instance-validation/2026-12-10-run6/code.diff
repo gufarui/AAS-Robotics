@@ -1,0 +1,103 @@
+diff --git a/src/humanoid_aas/io.py b/src/humanoid_aas/io.py
+index 9c2434c..a5026cc 100644
+--- a/src/humanoid_aas/io.py
++++ b/src/humanoid_aas/io.py
+@@ -9,7 +9,21 @@ from pathlib import Path
+ 
+ from basyx.aas import model
+ from basyx.aas.adapter import aasx
+-from basyx.aas.adapter.json import StrictAASFromJsonDecoder
++from basyx.aas.adapter.json import AASToJsonEncoder, StrictAASFromJsonDecoder
++
++# basyx-python-sdk 2.2.0 writes "specificAssetIds": [] for every Entity, which the AAS metamodel
++# forbids (lists are either absent or non-empty; reported by aas_test_engines 1.0.3). Omit empty lists.
++_entity_to_json = AASToJsonEncoder._entity_to_json.__func__
++
++
++def _entity_to_json_nonempty(cls, obj):
++    data = _entity_to_json(cls, obj)
++    if not data.get("specificAssetIds"):
++        data.pop("specificAssetIds", None)
++    return data
++
++
++AASToJsonEncoder._entity_to_json = classmethod(_entity_to_json_nonempty)
+ 
+ 
+ def write_aasx(store: model.DictIdentifiableStore, path: Path) -> None:
+diff --git a/src/humanoid_aas/query.py b/src/humanoid_aas/query.py
+index 8a902c8..9202162 100644
+--- a/src/humanoid_aas/query.py
++++ b/src/humanoid_aas/query.py
+@@ -342,7 +342,8 @@ def _signals(sm_or_smc) -> list[dict]:
+     for c in children(sm_or_smc):
+         if c.id_short.startswith("Signal"):
+             d = {}
+-            for k in ("Name", "Direction", "Kind", "BodyScope", "Dimension", "Resolution", "Representation"):
++            for k in ("Name", "Direction", "Kind", "BodyScope", "Dimension", "Resolution", "Representation",
++                      "Frame", "RateHz"):
+                 v, st = value(c, k)
+                 d[k] = None if st else v
+             out.append(d)
+@@ -384,10 +385,11 @@ def check_interface(s: Store, software_id: str, config_id: str, replace_role: st
+         if need["Resolution"] and not any(x["Resolution"] == need["Resolution"] for x in same):
+             problems.append(f"{what} {need['Name']}: resolution {need['Resolution']} not provided")
+             continue
+-        # Representations are compared only where both sides declare one.
+-        reps = {x["Representation"] for x in same if x["Dimension"] == need["Dimension"] and x["Representation"]}
+-        if need["Representation"] and reps and need["Representation"] not in reps:
+-            problems.append(f"{what} {need['Name']}: representation '{need['Representation']}' vs "
+-                            f"{sorted(reps)}; an adapter is needed")
++        # Representation, frame and rate are compared where both sides declare one.
++        for key, label in (("Representation", "representation"), ("Frame", "frame"), ("RateHz", "rate")):
++            declared = {x[key] for x in same if x["Dimension"] == need["Dimension"] and x[key] is not None}
++            if need[key] is not None and declared and need[key] not in declared:
++                problems.append(f"{what} {need['Name']}: {label} '{need[key]}' vs "
++                                f"{sorted(declared, key=str)}; an adapter is needed")
+     verdict = "INCOMPATIBLE" if problems else ("INCOMPLETE" if unverifiable else "COMPATIBLE")
+     return InterfaceResult(_short(software_id), _short(config_id), verdict, problems, unverifiable)
+diff --git a/tests/test_cases.py b/tests/test_cases.py
+index 81fd9e5..b69bd6c 100644
+--- a/tests/test_cases.py
++++ b/tests/test_cases.py
+@@ -13,6 +13,10 @@ The same day the project lead decided that payload is a continuous quantity test
+ Added 2026-12-10 before running (run 5): the declaration-only comparison point. Its expected answers
+ follow from the offered capabilities and declared ranges alone: NOT_OFFERED for Q3 and Q11,
+ OUTSIDE_DECLARED_RANGE for Q6, ACCEPTED for the other eleven.
++
++Added 2026-12-10 before running (run 6): the interface check also compares frame and rate where both
++sides declare one. Only end-effector state signals declare a frame (pelvis on both sides) and no signal
++declares a rate, so I1-I7 keep their expected verdicts.
+ """
+ 
+ import tempfile
+@@ -136,3 +140,29 @@ def test_component_evidence_synthetic():
+     ans = query(s, Request("BimanualBinCarry", C2B, "physical", {"PayloadMass": 3.0}))
+     assert ans.verdict == "COMPONENT_EVIDENCE_ONLY"
+ 
++
++
++def test_interface_frame_and_rate_synthetic():
++    """No public case declares conflicting frames or any signal rate, so the frame and rate comparison
++    is checked on a synthetic copy of C2b: the robot reports end-effector state in a world frame and
++    its head image at 30 Hz, while UnifoLM-WLA requires the pelvis frame and 15 Hz images."""
++    import copy
++    from humanoid_aas.cases.common import sig
++    shells = copy.deepcopy(r1_xsoma.SHELLS)
++    c2b = next(s for s in shells if s["id"] == C2B)
++    wla = next(s for s in shells if s["id"] == r1_xsoma.WLA_ID)
++    provided = c2b["submodels"]["HumanoidConfiguration"]["ProvidedInterface"]
++    for k, v in provided.items():
++        if v["Name"] == "EEState":
++            provided[k] = sig("EEState", "provides-observation", "ee-pose", "unitree-r1/grippers", 18,
++                              Frame="world")
++        if v["Name"] == "HeadImage":
++            provided[k] = {**v, "RateHz": 30.0}
++    for k, v in wla["submodels"]["EmbodimentInterface"].items():
++        if isinstance(v, dict) and v.get("Name") == "HeadImage":
++            wla["submodels"]["EmbodimentInterface"][k] = {**v, "RateHz": 15.0}
++    s = Store(build(common.PLATFORMS + shells).store)
++    r = check_interface(s, r1_xsoma.WLA_ID, C2B)
++    assert r.verdict == "INCOMPATIBLE"
++    assert any("EEState: frame" in p for p in r.problems)
++    assert any("HeadImage: rate" in p for p in r.problems)

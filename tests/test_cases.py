@@ -13,6 +13,10 @@ The same day the project lead decided that payload is a continuous quantity test
 Added 2026-12-10 before running (run 5): the declaration-only comparison point. Its expected answers
 follow from the offered capabilities and declared ranges alone: NOT_OFFERED for Q3 and Q11,
 OUTSIDE_DECLARED_RANGE for Q6, ACCEPTED for the other eleven.
+
+Added 2026-12-10 before running (run 6): the interface check also compares frame and rate where both
+sides declare one. Only end-effector state signals declare a frame (pelvis on both sides) and no signal
+declares a rate, so I1-I7 keep their expected verdicts.
 """
 
 import tempfile
@@ -136,3 +140,29 @@ def test_component_evidence_synthetic():
     ans = query(s, Request("BimanualBinCarry", C2B, "physical", {"PayloadMass": 3.0}))
     assert ans.verdict == "COMPONENT_EVIDENCE_ONLY"
 
+
+
+def test_interface_frame_and_rate_synthetic():
+    """No public case declares conflicting frames or any signal rate, so the frame and rate comparison
+    is checked on a synthetic copy of C2b: the robot reports end-effector state in a world frame and
+    its head image at 30 Hz, while UnifoLM-WLA requires the pelvis frame and 15 Hz images."""
+    import copy
+    from humanoid_aas.cases.common import sig
+    shells = copy.deepcopy(r1_xsoma.SHELLS)
+    c2b = next(s for s in shells if s["id"] == C2B)
+    wla = next(s for s in shells if s["id"] == r1_xsoma.WLA_ID)
+    provided = c2b["submodels"]["HumanoidConfiguration"]["ProvidedInterface"]
+    for k, v in provided.items():
+        if v["Name"] == "EEState":
+            provided[k] = sig("EEState", "provides-observation", "ee-pose", "unitree-r1/grippers", 18,
+                              Frame="world")
+        if v["Name"] == "HeadImage":
+            provided[k] = {**v, "RateHz": 30.0}
+    for k, v in wla["submodels"]["EmbodimentInterface"].items():
+        if isinstance(v, dict) and v.get("Name") == "HeadImage":
+            wla["submodels"]["EmbodimentInterface"][k] = {**v, "RateHz": 15.0}
+    s = Store(build(common.PLATFORMS + shells).store)
+    r = check_interface(s, r1_xsoma.WLA_ID, C2B)
+    assert r.verdict == "INCOMPATIBLE"
+    assert any("EEState: frame" in p for p in r.problems)
+    assert any("HeadImage: rate" in p for p in r.problems)

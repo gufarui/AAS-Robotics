@@ -63,7 +63,7 @@ What a verdict means, precisely:
 - The query assumes one offered capability per task class and configuration and uses the first if there are several (it then adds a note). It selects records by task class, not by `EvidenceFor`, so that records for other configurations of the same task are reported as mismatches.
 - `CapabilityRealizedBy` pointing to a control-stack layer is this project's adaptation of IDTA 02020, which expects a skill as the second endpoint. The builder checks instances against the project's field dictionary; conformance to the IDTA templates as a whole is not checked.
 
-The interface check asks whether a software can run in a configuration. Every required observation must be provided by the robot or produced by another layer, and every produced command must be accepted by the robot or consumed by another layer, with equal kind, body scope and dimension, equal resolution where required, and equal representation where both sides declare one. The result is COMPATIBLE, INCOMPLETE (a dimension is unknown) or INCOMPATIBLE. It is a static comparison of declared metadata: it does not compare frames, units or rates, and COMPATIBLE does not mean the software has been run in that configuration.
+The interface check asks whether a software can run in a configuration. Every required observation must be provided by the robot or produced by another layer, and every produced command must be accepted by the robot or consumed by another layer, with equal kind, body scope and dimension, equal resolution where required, and equal representation, frame and rate where both sides declare them. The result is COMPATIBLE, INCOMPLETE (a dimension is unknown) or INCOMPATIBLE. It is a static comparison of declared metadata.
 
 ## Mapping to IDTA templates
 

@@ -342,7 +342,8 @@ def _signals(sm_or_smc) -> list[dict]:
     for c in children(sm_or_smc):
         if c.id_short.startswith("Signal"):
             d = {}
-            for k in ("Name", "Direction", "Kind", "BodyScope", "Dimension", "Resolution", "Representation"):
+            for k in ("Name", "Direction", "Kind", "BodyScope", "Dimension", "Resolution", "Representation",
+                      "Frame", "RateHz"):
                 v, st = value(c, k)
                 d[k] = None if st else v
             out.append(d)
@@ -384,10 +385,11 @@ def check_interface(s: Store, software_id: str, config_id: str, replace_role: st
         if need["Resolution"] and not any(x["Resolution"] == need["Resolution"] for x in same):
             problems.append(f"{what} {need['Name']}: resolution {need['Resolution']} not provided")
             continue
-        # Representations are compared only where both sides declare one.
-        reps = {x["Representation"] for x in same if x["Dimension"] == need["Dimension"] and x["Representation"]}
-        if need["Representation"] and reps and need["Representation"] not in reps:
-            problems.append(f"{what} {need['Name']}: representation '{need['Representation']}' vs "
-                            f"{sorted(reps)}; an adapter is needed")
+        # Representation, frame and rate are compared where both sides declare one.
+        for key, label in (("Representation", "representation"), ("Frame", "frame"), ("RateHz", "rate")):
+            declared = {x[key] for x in same if x["Dimension"] == need["Dimension"] and x[key] is not None}
+            if need[key] is not None and declared and need[key] not in declared:
+                problems.append(f"{what} {need['Name']}: {label} '{need[key]}' vs "
+                                f"{sorted(declared, key=str)}; an adapter is needed")
     verdict = "INCOMPATIBLE" if problems else ("INCOMPLETE" if unverifiable else "COMPATIBLE")
     return InterfaceResult(_short(software_id), _short(config_id), verdict, problems, unverifiable)

@@ -1,0 +1,13 @@
+Checking AASX package
+   Checking [Content_Types].xml
+   Checking relationships
+      Checking root relationship
+         Relationship aasx/aasx-origin is of type http://admin-shell.io/aasx/relationships/aasx-origin
+         Checking relationships of aasx/aasx-origin
+            Relationship aasx/data.json is of type http://admin-shell.io/aasx/relationships/aas-spec
+            Checking relationships of aasx/data.json
+   Checking files
+      Checking aasx/data.json
+         Check
+            Check meta model
+            Check constraints

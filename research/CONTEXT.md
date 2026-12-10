@@ -25,7 +25,7 @@ Markus Rentschler invited the project lead to participate and would like to incl
 | 1. Set the research scope | Complete | Define the humanoid modeling question, the public-first case strategy and the role of later factory cases. |
 | 2. Verify the public reference case | Complete | G1 GR00T configuration, task, checkpoint revision, evidence and gaps recorded. [Landscape](LANDSCAPE.md#humanoid-reference-cases) |
 | 3. Specify submodels and fields | Complete (v0.2, proposal) | Field dictionary of 131 fields with types, units, required flags, IDTA mappings and a missing-value policy; query semantics. [Design](designs/aas-submodels.md) |
-| 4. Build and verify the first instance | Complete | AASX with 14 shells loaded by BaSyx; 21 / 21 planned checks as expected from AASX and BaSyx REST, with a declaration-only comparison (run 5, public sources only). [Validation](experiments/aas-instance-validation.md) |
+| 4. Build and verify the first instance | Complete | AASX with 14 shells loaded by BaSyx; 21 / 21 planned checks as expected from AASX and BaSyx REST, with a declaration-only comparison; the AASX passes the IDTA AAS Test Engines metamodel and constraint checks (run 6, public sources only). [Validation](experiments/aas-instance-validation.md) |
 | 5. Check reuse | First result | Held-out C3 needed 3 vocabulary terms and no structural change. Factory case pending. |
 | 6. Write up the design and validation | Ready for co-author review | Seven-page regular-paper draft in Overleaf, revised after an external review and a writing-skill review on 10 December 2026, without disclaimer passages (project lead); artifact tag `etfa2027-draft3`. [Manuscript](../paper/main.tex) · [Review and response](LOG.md#response-to-the-manuscript-and-artifact-review-10-december-2026) |
 
@@ -51,7 +51,7 @@ Public repository [gufarui/AAS-Robotics](https://github.com/gufarui/AAS-Robotics
 
 Zotero collection `AAS-Robotics` (key `S36GU7YJ`). Automatic additions are off.
 
-Members (10 December 2026): Rentschler et al. (background), SONIC, IDTA 02020 v1.0, Nagrath et al., Walter et al., XPolicyLab, Pantano et al., Ellwein et al. (software-heavy AAS and communication types), Kim et al., IEEE Humanoid Study Group pathway study, Dorn et al. and Haller et al. (ETFA 2026).
+Members (10 December 2026): Rentschler et al. (background), SONIC, IDTA 02020 v1.0, Nagrath et al., Walter et al., XPolicyLab, Pantano et al., Ellwein et al. (software-heavy AAS and communication types), Kim et al., IEEE Humanoid Study Group pathway study, Dorn et al. and Haller et al. (ETFA 2026), Johne et al. (Machines 2026).
 
 Pending proposals (10 December 2026): add da Silva et al. (2026) for direct overlap on IDTA 02020 capability checking and Richard et al. (ETFA 2025) for overlap on versioned robot software stacks in AAS. Neither is in the project collection. [Novelty check](LANDSCAPE.md#closest-prior-work-and-novelty)
 

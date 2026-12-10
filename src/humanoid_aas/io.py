@@ -9,7 +9,21 @@ from pathlib import Path
 
 from basyx.aas import model
 from basyx.aas.adapter import aasx
-from basyx.aas.adapter.json import StrictAASFromJsonDecoder
+from basyx.aas.adapter.json import AASToJsonEncoder, StrictAASFromJsonDecoder
+
+# basyx-python-sdk 2.2.0 writes "specificAssetIds": [] for every Entity, which the AAS metamodel
+# forbids (lists are either absent or non-empty; reported by aas_test_engines 1.0.3). Omit empty lists.
+_entity_to_json = AASToJsonEncoder._entity_to_json.__func__
+
+
+def _entity_to_json_nonempty(cls, obj):
+    data = _entity_to_json(cls, obj)
+    if not data.get("specificAssetIds"):
+        data.pop("specificAssetIds", None)
+    return data
+
+
+AASToJsonEncoder._entity_to_json = classmethod(_entity_to_json_nonempty)
 
 
 def write_aasx(store: model.DictIdentifiableStore, path: Path) -> None:

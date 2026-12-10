@@ -1,0 +1,2547 @@
+{
+  "code": {
+    "src/humanoid_aas/schema.py": "4d655f04beaf19afbb076907e09282a3297ebc5150aba97db41561f77267ba9c",
+    "src/humanoid_aas/builder.py": "17b6497204c2ca23791dba717478329e13584378ab268b3dfc9da65cfef0af3f",
+    "src/humanoid_aas/query.py": "850edb507bf510b27fa125ac6a986b232d9e98fbf96403ac1ee4a711287d688d",
+    "tests/test_cases.py": "8509acd15e8c5b02f8c6e7cb2144068520d05672e6c4236796b264d7086f2a5a"
+  },
+  "git_head": "25cffb4b2f606f4ae8559a0029e32cbe3e3b0dd3",
+  "aasx": {
+    "file": "humanoid-cases.aasx",
+    "sha256": "d9d54acb77d5a2a8e3b29c4fbf6ca5f4bc89edea2ed7f31efa35146630f3053d",
+    "bytes": 21229,
+    "shells": 14,
+    "submodels": 42
+  },
+  "reuse": {
+    "dictionary_fields": 131,
+    "fields_used_per_case": {
+      "C1 G1 + GR00T (VLA + WBC, sim)": 116,
+      "C2 R1 + XSoma/IK/WLA (layered; sim and physical)": 119,
+      "C3 G1 + GEAR-SONIC (RL tracking, physical and sim; held out)": 96
+    },
+    "fields_used_by_all_cases": 93,
+    "fields_unused": [
+      "EmbodimentInterface/Signal{n}/RateHz",
+      "HumanoidConfiguration/ProvidedInterface/Signal{n}/Representation",
+      "Nameplate/ManufacturerProductFamily",
+      "Nameplate/SerialNumber"
+    ],
+    "fields_by_origin_defined_used": {
+      "IDTA": {
+        "defined": 30,
+        "used": 28
+      },
+      "extension": {
+        "defined": 101,
+        "used": 99
+      }
+    },
+    "only_in_one_case": {
+      "C1 G1 + GR00T (VLA + WBC, sim)": [
+        "CapabilityEvidence/EvidenceRecord{n}/TaskDescription",
+        "EmbodimentInterface/Signal{n}/Resolution",
+        "HumanoidConfiguration/ProvidedInterface/Signal{n}/RateHz",
+        "HumanoidConfiguration/ProvidedInterface/Signal{n}/Resolution",
+        "SoftwareProvenance/BaseModel",
+        "SoftwareProvenance/TrainingData/DatasetRevision"
+      ],
+      "C2 R1 + XSoma/IK/WLA (layered; sim and physical)": [
+        "CapabilityDescription/CapabilitySet/CapabilityContainer{n}/CapabilityRelations/ComposedOfSet",
+        "CapabilityDescription/CapabilitySet/CapabilityContainer{n}/CapabilityRelations/ComposedOfSet/ComposedOfContainer{n}",
+        "CapabilityDescription/CapabilitySet/CapabilityContainer{n}/CapabilityRelations/ComposedOfSet/ComposedOfContainer{n}/CapabilityComposedOf{n}",
+        "CapabilityDescription/CapabilitySet/CapabilityContainer{n}/PropertySet/PropertyContainer{n}/PropertyRange",
+        "CapabilityEvidence/EvidenceRecord{n}/Conditions/Condition{n}/TestedRange",
+        "CapabilityEvidence/EvidenceRecord{n}/Procedure/EpisodeDurationS",
+        "EmbodimentInterface/Signal{n}/Frame",
+        "HierarchicalStructures/EntryNode/Node{n}/BulkCount",
+        "HumanoidConfiguration/Morphology/EndEffector{n}/ActuatedDoF",
+        "HumanoidConfiguration/ProvidedInterface/Signal{n}/Frame"
+      ],
+      "C3 G1 + GEAR-SONIC (RL tracking, physical and sim; held out)": []
+    }
+  },
+  "value_status_counts": {
+    "C1 G1 + GR00T (VLA + WBC, sim)": {
+      "unknown": 11
+    },
+    "C2 R1 + XSoma/IK/WLA (layered; sim and physical)": {
+      "unknown": 10
+    },
+    "C3 G1 + GEAR-SONIC (RL tracking, physical and sim; held out)": {
+      "unknown": 13
+    }
+  },
+  "aasx_readback": {
+    "queries": [
+      {
+        "id": "Q1",
+        "task": "TabletopPickAndPlace",
+        "configuration": "G1_GR00T_AppleToPlate_Sim",
+        "environment": "simulation",
+        "conditions": {},
+        "expected": "EVIDENCED_INCOMPLETE",
+        "verdict": "EVIDENCED_INCOMPLETE",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "G1_GR00T_AppleToPlate_Sim/EvidenceRecord1",
+            "verdict": "match_incomplete",
+            "mismatches": [],
+            "gaps": [
+              "version of IsaacLabArena_G1_WBC cannot be compared (configured: unknown, tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "success rate",
+                "Value": 0.9842,
+                "Numerator": 9842,
+                "Denominator": 10000
+              }
+            ],
+            "source": {
+              "Kind": "vendor-reported",
+              "Citation": "https://huggingface.co/nvidia/GR00T-E2E-Reference-Workflow-SIM-G1-N1.7-AppletoPlate-Model",
+              "Locator": "Evaluation dataset section",
+              "Access": "public",
+              "Episodes": 10000
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q2",
+        "task": "TabletopPickAndPlace",
+        "configuration": "G1_GR00T_AppleToPlate_Sim",
+        "environment": "physical",
+        "conditions": {},
+        "expected": "EVIDENCE_MISMATCH",
+        "verdict": "EVIDENCE_MISMATCH",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "G1_GR00T_AppleToPlate_Sim/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [
+              "version of IsaacLabArena_G1_WBC cannot be compared (configured: unknown, tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "success rate",
+                "Value": 0.9842,
+                "Numerator": 9842,
+                "Denominator": 10000
+              }
+            ],
+            "source": {
+              "Kind": "vendor-reported",
+              "Citation": "https://huggingface.co/nvidia/GR00T-E2E-Reference-Workflow-SIM-G1-N1.7-AppletoPlate-Model",
+              "Locator": "Evaluation dataset section",
+              "Access": "public",
+              "Episodes": 10000
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q3",
+        "task": "TabletopPickAndPlace",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "environment": "physical",
+        "conditions": {},
+        "expected": "NOT_OFFERED",
+        "verdict": "NOT_OFFERED",
+        "notes": [],
+        "declaration_only": "NOT_OFFERED",
+        "declaration_only_expected": "NOT_OFFERED",
+        "records": [],
+        "components": []
+      },
+      {
+        "id": "Q4",
+        "task": "VelocityCommandedLocomotion",
+        "configuration": "R1_Dex1Rigid_XSomaEval_Sim",
+        "environment": "simulation",
+        "conditions": {
+          "PayloadMass": 3.0
+        },
+        "expected": "EVIDENCED",
+        "verdict": "EVIDENCED",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord1",
+            "verdict": "match",
+            "mismatches": [],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.995,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.2,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.15,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 grippers, box payload, gait fix; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord2",
+            "verdict": "match",
+            "mismatches": [],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.19,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.12,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Box holding, never trained; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord3",
+            "verdict": "mismatch",
+            "mismatches": [
+              "software XSoma_R1_Dex1_LegPolicy: tested run r1_first (branch r1), configured run r1_dex1_feet (branch r1)"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.18,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.14,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 table; first R1 policy row (trained without grippers)",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q5",
+        "task": "VelocityCommandedLocomotion",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "environment": "physical",
+        "conditions": {
+          "PayloadMass": 3.0
+        },
+        "expected": "EVIDENCE_MISMATCH",
+        "verdict": "EVIDENCE_MISMATCH",
+        "notes": [
+          "layer locomotion-policy is planned, not yet evaluated"
+        ],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested R1_Dex1Rigid_XSomaEval_Sim, requested R1_Dex1_HeadCam_Physical",
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.995,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.2,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.15,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 grippers, box payload, gait fix; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord2",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested R1_Dex1Rigid_XSomaEval_Sim, requested R1_Dex1_HeadCam_Physical",
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.19,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.12,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Box holding, never trained; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord3",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested R1_Dex1Rigid_XSomaEval_Sim, requested R1_Dex1_HeadCam_Physical",
+              "environment: tested simulation, requested physical",
+              "software XSoma_R1_Dex1_LegPolicy: tested run r1_first (branch r1), configured run r1_dex1_feet (branch r1)"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.18,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.14,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 table; first R1 policy row (trained without grippers)",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q6",
+        "task": "VelocityCommandedLocomotion",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "environment": "physical",
+        "conditions": {
+          "PayloadMass": 5.0
+        },
+        "expected": "OUTSIDE_DECLARED_RANGE",
+        "verdict": "OUTSIDE_DECLARED_RANGE",
+        "notes": [
+          "PayloadMass=5.0 outside declared range [0.0, 3.0]",
+          "layer locomotion-policy is planned, not yet evaluated"
+        ],
+        "declaration_only": "OUTSIDE_DECLARED_RANGE",
+        "declaration_only_expected": "OUTSIDE_DECLARED_RANGE",
+        "records": [
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested R1_Dex1Rigid_XSomaEval_Sim, requested R1_Dex1_HeadCam_Physical",
+              "environment: tested simulation, requested physical",
+              "condition PayloadMass=5.0 outside tested range [0.0, 3.0]"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.995,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.2,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.15,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 grippers, box payload, gait fix; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord2",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested R1_Dex1Rigid_XSomaEval_Sim, requested R1_Dex1_HeadCam_Physical",
+              "environment: tested simulation, requested physical",
+              "condition PayloadMass=5.0 outside tested range [0.0, 3.0]"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.19,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.12,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Box holding, never trained; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord3",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested R1_Dex1Rigid_XSomaEval_Sim, requested R1_Dex1_HeadCam_Physical",
+              "environment: tested simulation, requested physical",
+              "software XSoma_R1_Dex1_LegPolicy: tested run r1_first (branch r1), configured run r1_dex1_feet (branch r1)",
+              "condition PayloadMass=5.0 outside tested range [0.0, 3.0]"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.18,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.14,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 table; first R1 policy row (trained without grippers)",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q7",
+        "task": "BimanualBinCarry",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "environment": "physical",
+        "conditions": {
+          "PayloadMass": 3.0
+        },
+        "expected": "DECLARED_ONLY",
+        "verdict": "DECLARED_ONLY",
+        "notes": [
+          "layer task-policy is planned, not yet evaluated",
+          "layer arm-controller is planned, not yet evaluated",
+          "layer locomotion-policy is planned, not yet evaluated"
+        ],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [],
+        "components": [
+          {
+            "task": "VelocityCommandedLocomotion",
+            "verdict": "EVIDENCE_MISMATCH"
+          },
+          {
+            "task": "BimanualGrasp",
+            "verdict": "DECLARED_ONLY"
+          }
+        ]
+      },
+      {
+        "id": "Q8",
+        "task": "VelocityCommandedLocomotion",
+        "configuration": "R1_Dex1Rigid_XSomaEval_Sim",
+        "environment": "physical",
+        "conditions": {
+          "PayloadMass": 3.0
+        },
+        "expected": "EVIDENCE_MISMATCH",
+        "verdict": "EVIDENCE_MISMATCH",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.995,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.2,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.15,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 grippers, box payload, gait fix; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord2",
+            "verdict": "mismatch",
+            "mismatches": [
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.19,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.12,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Box holding, never trained; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord3",
+            "verdict": "mismatch",
+            "mismatches": [
+              "environment: tested simulation, requested physical",
+              "software XSoma_R1_Dex1_LegPolicy: tested run r1_first (branch r1), configured run r1_dex1_feet (branch r1)"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.18,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.14,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 table; first R1 policy row (trained without grippers)",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q9",
+        "task": "WholeBodyMotionTracking",
+        "configuration": "G1_SONIC_Physical",
+        "environment": "physical",
+        "conditions": {},
+        "expected": "EVIDENCED_INCOMPLETE",
+        "verdict": "EVIDENCED_INCOMPLETE",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "G1_SONIC_Physical/EvidenceRecord1",
+            "verdict": "match_incomplete",
+            "mismatches": [],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure",
+                "Value": 0.9919354838709677,
+                "Numerator": 123,
+                "Denominator": 124
+              },
+              {
+                "Name": "MPJPE-L",
+                "Value": 25.7,
+                "Unit": "mm"
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Real-World Evaluation; Fig. 2K-L",
+              "Access": "public",
+              "Episodes": 124
+            }
+          },
+          {
+            "record": "G1_SONIC_Sim/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested G1_SONIC_Sim, requested G1_SONIC_Physical",
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure (mean of n=6 reported evaluations)",
+                "Value": 0.996,
+                "Denominator": 7016
+              },
+              {
+                "Name": "MPJPE-L",
+                "Value": 23.8,
+                "Unit": "mm"
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Scaling Up Motion Tracking; Fig. 2A-C",
+              "Access": "public",
+              "Episodes": 7016
+            }
+          },
+          {
+            "record": "G1_SONIC_Sim/EvidenceRecord2",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested G1_SONIC_Sim, requested G1_SONIC_Physical",
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure",
+                "Value": 1.0,
+                "Numerator": 124,
+                "Denominator": 124
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Real-World Evaluation; Fig. 2L (simulation bar)",
+              "Access": "public",
+              "Episodes": 124
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q10",
+        "task": "WholeBodyMotionTracking",
+        "configuration": "G1_SONIC_Sim",
+        "environment": "simulation",
+        "conditions": {},
+        "expected": "EVIDENCED_INCOMPLETE",
+        "verdict": "EVIDENCED_INCOMPLETE",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "G1_SONIC_Sim/EvidenceRecord1",
+            "verdict": "match_incomplete",
+            "mismatches": [],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure (mean of n=6 reported evaluations)",
+                "Value": 0.996,
+                "Denominator": 7016
+              },
+              {
+                "Name": "MPJPE-L",
+                "Value": 23.8,
+                "Unit": "mm"
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Scaling Up Motion Tracking; Fig. 2A-C",
+              "Access": "public",
+              "Episodes": 7016
+            }
+          },
+          {
+            "record": "G1_SONIC_Sim/EvidenceRecord2",
+            "verdict": "match_incomplete",
+            "mismatches": [],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure",
+                "Value": 1.0,
+                "Numerator": 124,
+                "Denominator": 124
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Real-World Evaluation; Fig. 2L (simulation bar)",
+              "Access": "public",
+              "Episodes": 124
+            }
+          },
+          {
+            "record": "G1_SONIC_Physical/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested G1_SONIC_Physical, requested G1_SONIC_Sim",
+              "environment: tested physical, requested simulation"
+            ],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure",
+                "Value": 0.9919354838709677,
+                "Numerator": 123,
+                "Denominator": 124
+              },
+              {
+                "Name": "MPJPE-L",
+                "Value": 25.7,
+                "Unit": "mm"
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Real-World Evaluation; Fig. 2K-L",
+              "Access": "public",
+              "Episodes": 124
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q11",
+        "task": "WholeBodyMotionTracking",
+        "configuration": "G1_GR00T_AppleToPlate_Sim",
+        "environment": "simulation",
+        "conditions": {},
+        "expected": "NOT_OFFERED",
+        "verdict": "NOT_OFFERED",
+        "notes": [],
+        "declaration_only": "NOT_OFFERED",
+        "declaration_only_expected": "NOT_OFFERED",
+        "records": [],
+        "components": []
+      },
+      {
+        "id": "Q12",
+        "task": "VelocityCommandedLocomotion",
+        "configuration": "R1_Dex1Rigid_XSomaEval_Sim",
+        "environment": "simulation",
+        "conditions": {
+          "PayloadMass": 1.0
+        },
+        "expected": "EVIDENCED",
+        "verdict": "EVIDENCED",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord1",
+            "verdict": "match",
+            "mismatches": [],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.995,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.2,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.15,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 grippers, box payload, gait fix; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord2",
+            "verdict": "match",
+            "mismatches": [],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.19,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.12,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Box holding, never trained; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord3",
+            "verdict": "mismatch",
+            "mismatches": [
+              "software XSoma_R1_Dex1_LegPolicy: tested run r1_first (branch r1), configured run r1_dex1_feet (branch r1)"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.18,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.14,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 table; first R1 policy row (trained without grippers)",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q13",
+        "task": "VelocityCommandedLocomotion",
+        "configuration": "R1_Dex1Rigid_XSomaEval_Sim",
+        "environment": "simulation",
+        "conditions": {
+          "PayloadMass": 0.25
+        },
+        "expected": "EVIDENCED",
+        "verdict": "EVIDENCED",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord1",
+            "verdict": "match",
+            "mismatches": [],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.995,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.2,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.15,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 grippers, box payload, gait fix; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord2",
+            "verdict": "match",
+            "mismatches": [],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.19,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.12,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Box holding, never trained; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord3",
+            "verdict": "mismatch",
+            "mismatches": [
+              "software XSoma_R1_Dex1_LegPolicy: tested run r1_first (branch r1), configured run r1_dex1_feet (branch r1)"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.18,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.14,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 table; first R1 policy row (trained without grippers)",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q14",
+        "task": "WholeBodyMotionTracking",
+        "configuration": "G1_SONIC_Physical",
+        "environment": "simulation",
+        "conditions": {},
+        "expected": "EVIDENCE_MISMATCH",
+        "verdict": "EVIDENCE_MISMATCH",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "G1_SONIC_Physical/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "environment: tested physical, requested simulation"
+            ],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure",
+                "Value": 0.9919354838709677,
+                "Numerator": 123,
+                "Denominator": 124
+              },
+              {
+                "Name": "MPJPE-L",
+                "Value": 25.7,
+                "Unit": "mm"
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Real-World Evaluation; Fig. 2K-L",
+              "Access": "public",
+              "Episodes": 124
+            }
+          },
+          {
+            "record": "G1_SONIC_Sim/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested G1_SONIC_Sim, requested G1_SONIC_Physical"
+            ],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure (mean of n=6 reported evaluations)",
+                "Value": 0.996,
+                "Denominator": 7016
+              },
+              {
+                "Name": "MPJPE-L",
+                "Value": 23.8,
+                "Unit": "mm"
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Scaling Up Motion Tracking; Fig. 2A-C",
+              "Access": "public",
+              "Episodes": 7016
+            }
+          },
+          {
+            "record": "G1_SONIC_Sim/EvidenceRecord2",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested G1_SONIC_Sim, requested G1_SONIC_Physical"
+            ],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure",
+                "Value": 1.0,
+                "Numerator": 124,
+                "Denominator": 124
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Real-World Evaluation; Fig. 2L (simulation bar)",
+              "Access": "public",
+              "Episodes": 124
+            }
+          }
+        ],
+        "components": []
+      }
+    ],
+    "interfaces": [
+      {
+        "id": "I1",
+        "expected": "INCOMPATIBLE",
+        "software": "GR00T_N1_7_G1_AppleToPlate",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "verdict": "INCOMPATIBLE",
+        "problems": [
+          "input EgocentricImage (rgb-image, unitree-g1/head) has no counterpart",
+          "input UpperBodyState (joint-position, unitree-g1/arms-hands-waist) has no counterpart",
+          "output UpperBodyAction (joint-position-target, unitree-g1/arms-hands-waist) has no counterpart",
+          "output BaseHeight (base-height-command, unitree-g1/base) has no counterpart",
+          "output Navigation (base-velocity-command, unitree-g1/base) has no counterpart"
+        ],
+        "unverifiable": [],
+        "replace_role": "task-policy"
+      },
+      {
+        "id": "I2",
+        "expected": "COMPATIBLE",
+        "software": "XSoma_R1_Dex1_LegPolicy",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "verdict": "COMPATIBLE",
+        "problems": [],
+        "unverifiable": [],
+        "replace_role": null
+      },
+      {
+        "id": "I3",
+        "expected": "INCOMPLETE",
+        "software": "IsaacLabArena_G1_WBC",
+        "configuration": "G1_GR00T_AppleToPlate_Sim",
+        "verdict": "INCOMPLETE",
+        "problems": [],
+        "unverifiable": [
+          "output JointTargets: dimension unknown"
+        ],
+        "replace_role": null
+      },
+      {
+        "id": "I4",
+        "expected": "INCOMPATIBLE",
+        "software": "UnifoLM_WLA_1_0_Base",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "verdict": "INCOMPATIBLE",
+        "problems": [
+          "output EETargets: representation 'relative to the current end-effector pose' vs ['absolute wrist poses']; an adapter is needed"
+        ],
+        "unverifiable": [],
+        "replace_role": null
+      },
+      {
+        "id": "I5",
+        "expected": "COMPATIBLE",
+        "software": "GR00T_N1_7_G1_AppleToPlate",
+        "configuration": "G1_GR00T_AppleToPlate_Sim",
+        "verdict": "COMPATIBLE",
+        "problems": [],
+        "unverifiable": [],
+        "replace_role": null
+      },
+      {
+        "id": "I6",
+        "expected": "INCOMPATIBLE",
+        "software": "GEAR_SONIC",
+        "configuration": "G1_GR00T_AppleToPlate_Sim",
+        "verdict": "INCOMPATIBLE",
+        "problems": [
+          "input JointPosition (joint-position, unitree-g1/body-29) has no counterpart",
+          "input JointVelocity (joint-velocity, unitree-g1/body-29) has no counterpart",
+          "input RootAngularVelocity (base-angular-velocity, unitree-g1/pelvis) has no counterpart",
+          "input Gravity (projected-gravity, unitree-g1/pelvis) has no counterpart",
+          "input MotionTokens (motion-command-token, unitree-g1/body) has no counterpart",
+          "output JointTargets (joint-position-target, unitree-g1/body-29) has no counterpart"
+        ],
+        "unverifiable": [],
+        "replace_role": "whole-body-controller"
+      },
+      {
+        "id": "I7",
+        "expected": "INCOMPATIBLE",
+        "software": "Unitree_XRTeleoperate_R1A5_ArmIK",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "verdict": "INCOMPATIBLE",
+        "problems": [
+          "input EETargets: representation 'absolute wrist poses' vs ['relative to the current end-effector pose']; an adapter is needed"
+        ],
+        "unverifiable": [],
+        "replace_role": null
+      }
+    ]
+  },
+  "basyx": {
+    "url": "http://localhost:8081",
+    "queries": [
+      {
+        "id": "Q1",
+        "task": "TabletopPickAndPlace",
+        "configuration": "G1_GR00T_AppleToPlate_Sim",
+        "environment": "simulation",
+        "conditions": {},
+        "expected": "EVIDENCED_INCOMPLETE",
+        "verdict": "EVIDENCED_INCOMPLETE",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "G1_GR00T_AppleToPlate_Sim/EvidenceRecord1",
+            "verdict": "match_incomplete",
+            "mismatches": [],
+            "gaps": [
+              "version of IsaacLabArena_G1_WBC cannot be compared (configured: unknown, tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "success rate",
+                "Value": 0.9842,
+                "Numerator": 9842,
+                "Denominator": 10000
+              }
+            ],
+            "source": {
+              "Kind": "vendor-reported",
+              "Citation": "https://huggingface.co/nvidia/GR00T-E2E-Reference-Workflow-SIM-G1-N1.7-AppletoPlate-Model",
+              "Locator": "Evaluation dataset section",
+              "Access": "public",
+              "Episodes": 10000
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q2",
+        "task": "TabletopPickAndPlace",
+        "configuration": "G1_GR00T_AppleToPlate_Sim",
+        "environment": "physical",
+        "conditions": {},
+        "expected": "EVIDENCE_MISMATCH",
+        "verdict": "EVIDENCE_MISMATCH",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "G1_GR00T_AppleToPlate_Sim/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [
+              "version of IsaacLabArena_G1_WBC cannot be compared (configured: unknown, tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "success rate",
+                "Value": 0.9842,
+                "Numerator": 9842,
+                "Denominator": 10000
+              }
+            ],
+            "source": {
+              "Kind": "vendor-reported",
+              "Citation": "https://huggingface.co/nvidia/GR00T-E2E-Reference-Workflow-SIM-G1-N1.7-AppletoPlate-Model",
+              "Locator": "Evaluation dataset section",
+              "Access": "public",
+              "Episodes": 10000
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q3",
+        "task": "TabletopPickAndPlace",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "environment": "physical",
+        "conditions": {},
+        "expected": "NOT_OFFERED",
+        "verdict": "NOT_OFFERED",
+        "notes": [],
+        "declaration_only": "NOT_OFFERED",
+        "declaration_only_expected": "NOT_OFFERED",
+        "records": [],
+        "components": []
+      },
+      {
+        "id": "Q4",
+        "task": "VelocityCommandedLocomotion",
+        "configuration": "R1_Dex1Rigid_XSomaEval_Sim",
+        "environment": "simulation",
+        "conditions": {
+          "PayloadMass": 3.0
+        },
+        "expected": "EVIDENCED",
+        "verdict": "EVIDENCED",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord1",
+            "verdict": "match",
+            "mismatches": [],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.995,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.2,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.15,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 grippers, box payload, gait fix; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord2",
+            "verdict": "match",
+            "mismatches": [],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.19,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.12,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Box holding, never trained; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord3",
+            "verdict": "mismatch",
+            "mismatches": [
+              "software XSoma_R1_Dex1_LegPolicy: tested run r1_first (branch r1), configured run r1_dex1_feet (branch r1)"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.18,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.14,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 table; first R1 policy row (trained without grippers)",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q5",
+        "task": "VelocityCommandedLocomotion",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "environment": "physical",
+        "conditions": {
+          "PayloadMass": 3.0
+        },
+        "expected": "EVIDENCE_MISMATCH",
+        "verdict": "EVIDENCE_MISMATCH",
+        "notes": [
+          "layer locomotion-policy is planned, not yet evaluated"
+        ],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested R1_Dex1Rigid_XSomaEval_Sim, requested R1_Dex1_HeadCam_Physical",
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.995,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.2,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.15,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 grippers, box payload, gait fix; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord2",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested R1_Dex1Rigid_XSomaEval_Sim, requested R1_Dex1_HeadCam_Physical",
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.19,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.12,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Box holding, never trained; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord3",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested R1_Dex1Rigid_XSomaEval_Sim, requested R1_Dex1_HeadCam_Physical",
+              "environment: tested simulation, requested physical",
+              "software XSoma_R1_Dex1_LegPolicy: tested run r1_first (branch r1), configured run r1_dex1_feet (branch r1)"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.18,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.14,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 table; first R1 policy row (trained without grippers)",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q6",
+        "task": "VelocityCommandedLocomotion",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "environment": "physical",
+        "conditions": {
+          "PayloadMass": 5.0
+        },
+        "expected": "OUTSIDE_DECLARED_RANGE",
+        "verdict": "OUTSIDE_DECLARED_RANGE",
+        "notes": [
+          "PayloadMass=5.0 outside declared range [0.0, 3.0]",
+          "layer locomotion-policy is planned, not yet evaluated"
+        ],
+        "declaration_only": "OUTSIDE_DECLARED_RANGE",
+        "declaration_only_expected": "OUTSIDE_DECLARED_RANGE",
+        "records": [
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested R1_Dex1Rigid_XSomaEval_Sim, requested R1_Dex1_HeadCam_Physical",
+              "environment: tested simulation, requested physical",
+              "condition PayloadMass=5.0 outside tested range [0.0, 3.0]"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.995,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.2,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.15,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 grippers, box payload, gait fix; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord2",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested R1_Dex1Rigid_XSomaEval_Sim, requested R1_Dex1_HeadCam_Physical",
+              "environment: tested simulation, requested physical",
+              "condition PayloadMass=5.0 outside tested range [0.0, 3.0]"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.19,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.12,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Box holding, never trained; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord3",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested R1_Dex1Rigid_XSomaEval_Sim, requested R1_Dex1_HeadCam_Physical",
+              "environment: tested simulation, requested physical",
+              "software XSoma_R1_Dex1_LegPolicy: tested run r1_first (branch r1), configured run r1_dex1_feet (branch r1)",
+              "condition PayloadMass=5.0 outside tested range [0.0, 3.0]"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.18,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.14,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 table; first R1 policy row (trained without grippers)",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q7",
+        "task": "BimanualBinCarry",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "environment": "physical",
+        "conditions": {
+          "PayloadMass": 3.0
+        },
+        "expected": "DECLARED_ONLY",
+        "verdict": "DECLARED_ONLY",
+        "notes": [
+          "layer task-policy is planned, not yet evaluated",
+          "layer arm-controller is planned, not yet evaluated",
+          "layer locomotion-policy is planned, not yet evaluated"
+        ],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [],
+        "components": [
+          {
+            "task": "VelocityCommandedLocomotion",
+            "verdict": "EVIDENCE_MISMATCH"
+          },
+          {
+            "task": "BimanualGrasp",
+            "verdict": "DECLARED_ONLY"
+          }
+        ]
+      },
+      {
+        "id": "Q8",
+        "task": "VelocityCommandedLocomotion",
+        "configuration": "R1_Dex1Rigid_XSomaEval_Sim",
+        "environment": "physical",
+        "conditions": {
+          "PayloadMass": 3.0
+        },
+        "expected": "EVIDENCE_MISMATCH",
+        "verdict": "EVIDENCE_MISMATCH",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.995,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.2,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.15,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 grippers, box payload, gait fix; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord2",
+            "verdict": "mismatch",
+            "mismatches": [
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.19,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.12,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Box holding, never trained; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord3",
+            "verdict": "mismatch",
+            "mismatches": [
+              "environment: tested simulation, requested physical",
+              "software XSoma_R1_Dex1_LegPolicy: tested run r1_first (branch r1), configured run r1_dex1_feet (branch r1)"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.18,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.14,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 table; first R1 policy row (trained without grippers)",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q9",
+        "task": "WholeBodyMotionTracking",
+        "configuration": "G1_SONIC_Physical",
+        "environment": "physical",
+        "conditions": {},
+        "expected": "EVIDENCED_INCOMPLETE",
+        "verdict": "EVIDENCED_INCOMPLETE",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "G1_SONIC_Physical/EvidenceRecord1",
+            "verdict": "match_incomplete",
+            "mismatches": [],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure",
+                "Value": 0.9919354838709677,
+                "Numerator": 123,
+                "Denominator": 124
+              },
+              {
+                "Name": "MPJPE-L",
+                "Value": 25.7,
+                "Unit": "mm"
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Real-World Evaluation; Fig. 2K-L",
+              "Access": "public",
+              "Episodes": 124
+            }
+          },
+          {
+            "record": "G1_SONIC_Sim/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested G1_SONIC_Sim, requested G1_SONIC_Physical",
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure (mean of n=6 reported evaluations)",
+                "Value": 0.996,
+                "Denominator": 7016
+              },
+              {
+                "Name": "MPJPE-L",
+                "Value": 23.8,
+                "Unit": "mm"
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Scaling Up Motion Tracking; Fig. 2A-C",
+              "Access": "public",
+              "Episodes": 7016
+            }
+          },
+          {
+            "record": "G1_SONIC_Sim/EvidenceRecord2",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested G1_SONIC_Sim, requested G1_SONIC_Physical",
+              "environment: tested simulation, requested physical"
+            ],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure",
+                "Value": 1.0,
+                "Numerator": 124,
+                "Denominator": 124
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Real-World Evaluation; Fig. 2L (simulation bar)",
+              "Access": "public",
+              "Episodes": 124
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q10",
+        "task": "WholeBodyMotionTracking",
+        "configuration": "G1_SONIC_Sim",
+        "environment": "simulation",
+        "conditions": {},
+        "expected": "EVIDENCED_INCOMPLETE",
+        "verdict": "EVIDENCED_INCOMPLETE",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "G1_SONIC_Sim/EvidenceRecord1",
+            "verdict": "match_incomplete",
+            "mismatches": [],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure (mean of n=6 reported evaluations)",
+                "Value": 0.996,
+                "Denominator": 7016
+              },
+              {
+                "Name": "MPJPE-L",
+                "Value": 23.8,
+                "Unit": "mm"
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Scaling Up Motion Tracking; Fig. 2A-C",
+              "Access": "public",
+              "Episodes": 7016
+            }
+          },
+          {
+            "record": "G1_SONIC_Sim/EvidenceRecord2",
+            "verdict": "match_incomplete",
+            "mismatches": [],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure",
+                "Value": 1.0,
+                "Numerator": 124,
+                "Denominator": 124
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Real-World Evaluation; Fig. 2L (simulation bar)",
+              "Access": "public",
+              "Episodes": 124
+            }
+          },
+          {
+            "record": "G1_SONIC_Physical/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested G1_SONIC_Physical, requested G1_SONIC_Sim",
+              "environment: tested physical, requested simulation"
+            ],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure",
+                "Value": 0.9919354838709677,
+                "Numerator": 123,
+                "Denominator": 124
+              },
+              {
+                "Name": "MPJPE-L",
+                "Value": 25.7,
+                "Unit": "mm"
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Real-World Evaluation; Fig. 2K-L",
+              "Access": "public",
+              "Episodes": 124
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q11",
+        "task": "WholeBodyMotionTracking",
+        "configuration": "G1_GR00T_AppleToPlate_Sim",
+        "environment": "simulation",
+        "conditions": {},
+        "expected": "NOT_OFFERED",
+        "verdict": "NOT_OFFERED",
+        "notes": [],
+        "declaration_only": "NOT_OFFERED",
+        "declaration_only_expected": "NOT_OFFERED",
+        "records": [],
+        "components": []
+      },
+      {
+        "id": "Q12",
+        "task": "VelocityCommandedLocomotion",
+        "configuration": "R1_Dex1Rigid_XSomaEval_Sim",
+        "environment": "simulation",
+        "conditions": {
+          "PayloadMass": 1.0
+        },
+        "expected": "EVIDENCED",
+        "verdict": "EVIDENCED",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord1",
+            "verdict": "match",
+            "mismatches": [],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.995,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.2,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.15,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 grippers, box payload, gait fix; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord2",
+            "verdict": "match",
+            "mismatches": [],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.19,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.12,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Box holding, never trained; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord3",
+            "verdict": "mismatch",
+            "mismatches": [
+              "software XSoma_R1_Dex1_LegPolicy: tested run r1_first (branch r1), configured run r1_dex1_feet (branch r1)"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.18,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.14,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 table; first R1 policy row (trained without grippers)",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q13",
+        "task": "VelocityCommandedLocomotion",
+        "configuration": "R1_Dex1Rigid_XSomaEval_Sim",
+        "environment": "simulation",
+        "conditions": {
+          "PayloadMass": 0.25
+        },
+        "expected": "EVIDENCED",
+        "verdict": "EVIDENCED",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord1",
+            "verdict": "match",
+            "mismatches": [],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.995,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.2,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.15,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 grippers, box payload, gait fix; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord2",
+            "verdict": "match",
+            "mismatches": [],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.19,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.12,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Box holding, never trained; r1_dex1_feet row",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          },
+          {
+            "record": "R1_Dex1Rigid_XSomaEval_Sim/EvidenceRecord3",
+            "verdict": "mismatch",
+            "mismatches": [
+              "software XSoma_R1_Dex1_LegPolicy: tested run r1_first (branch r1), configured run r1_dex1_feet (branch r1)"
+            ],
+            "gaps": [],
+            "outcome": [
+              {
+                "Name": "episodes without a fall",
+                "Value": 0.993,
+                "Denominator": 2048
+              },
+              {
+                "Name": "velocity tracking error",
+                "Value": 0.18,
+                "Unit": "m/s"
+              },
+              {
+                "Name": "yaw-rate tracking error",
+                "Value": 0.14,
+                "Unit": "rad/s"
+              }
+            ],
+            "source": {
+              "Kind": "project-measured",
+              "Citation": "https://github.com/gufarui/Xsoma4R1/blob/c1454e5f767c3f6cfd020c7a1fa09e40c9424a0b/docs/r1.md",
+              "Locator": "Dex1-1 table; first R1 policy row (trained without grippers)",
+              "Access": "public",
+              "Episodes": 2048
+            }
+          }
+        ],
+        "components": []
+      },
+      {
+        "id": "Q14",
+        "task": "WholeBodyMotionTracking",
+        "configuration": "G1_SONIC_Physical",
+        "environment": "simulation",
+        "conditions": {},
+        "expected": "EVIDENCE_MISMATCH",
+        "verdict": "EVIDENCE_MISMATCH",
+        "notes": [],
+        "declaration_only": "ACCEPTED",
+        "declaration_only_expected": "ACCEPTED",
+        "records": [
+          {
+            "record": "G1_SONIC_Physical/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "environment: tested physical, requested simulation"
+            ],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure",
+                "Value": 0.9919354838709677,
+                "Numerator": 123,
+                "Denominator": 124
+              },
+              {
+                "Name": "MPJPE-L",
+                "Value": 25.7,
+                "Unit": "mm"
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Real-World Evaluation; Fig. 2K-L",
+              "Access": "public",
+              "Episodes": 124
+            }
+          },
+          {
+            "record": "G1_SONIC_Sim/EvidenceRecord1",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested G1_SONIC_Sim, requested G1_SONIC_Physical"
+            ],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure (mean of n=6 reported evaluations)",
+                "Value": 0.996,
+                "Denominator": 7016
+              },
+              {
+                "Name": "MPJPE-L",
+                "Value": 23.8,
+                "Unit": "mm"
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Scaling Up Motion Tracking; Fig. 2A-C",
+              "Access": "public",
+              "Episodes": 7016
+            }
+          },
+          {
+            "record": "G1_SONIC_Sim/EvidenceRecord2",
+            "verdict": "mismatch",
+            "mismatches": [
+              "configuration: tested G1_SONIC_Sim, requested G1_SONIC_Physical"
+            ],
+            "gaps": [
+              "version of GEAR_SONIC cannot be compared (configured: default release checkpoint (sonic_release/last.pt), tested: unknown)"
+            ],
+            "outcome": [
+              {
+                "Name": "motions tracked without failure",
+                "Value": 1.0,
+                "Numerator": 124,
+                "Denominator": 124
+              }
+            ],
+            "source": {
+              "Kind": "author-reported",
+              "Citation": "https://arxiv.org/abs/2511.07820v4",
+              "Locator": "Sec. 2.1 Real-World Evaluation; Fig. 2L (simulation bar)",
+              "Access": "public",
+              "Episodes": 124
+            }
+          }
+        ],
+        "components": []
+      }
+    ],
+    "interfaces": [
+      {
+        "id": "I1",
+        "expected": "INCOMPATIBLE",
+        "software": "GR00T_N1_7_G1_AppleToPlate",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "verdict": "INCOMPATIBLE",
+        "problems": [
+          "input EgocentricImage (rgb-image, unitree-g1/head) has no counterpart",
+          "input UpperBodyState (joint-position, unitree-g1/arms-hands-waist) has no counterpart",
+          "output UpperBodyAction (joint-position-target, unitree-g1/arms-hands-waist) has no counterpart",
+          "output BaseHeight (base-height-command, unitree-g1/base) has no counterpart",
+          "output Navigation (base-velocity-command, unitree-g1/base) has no counterpart"
+        ],
+        "unverifiable": [],
+        "replace_role": "task-policy"
+      },
+      {
+        "id": "I2",
+        "expected": "COMPATIBLE",
+        "software": "XSoma_R1_Dex1_LegPolicy",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "verdict": "COMPATIBLE",
+        "problems": [],
+        "unverifiable": [],
+        "replace_role": null
+      },
+      {
+        "id": "I3",
+        "expected": "INCOMPLETE",
+        "software": "IsaacLabArena_G1_WBC",
+        "configuration": "G1_GR00T_AppleToPlate_Sim",
+        "verdict": "INCOMPLETE",
+        "problems": [],
+        "unverifiable": [
+          "output JointTargets: dimension unknown"
+        ],
+        "replace_role": null
+      },
+      {
+        "id": "I4",
+        "expected": "INCOMPATIBLE",
+        "software": "UnifoLM_WLA_1_0_Base",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "verdict": "INCOMPATIBLE",
+        "problems": [
+          "output EETargets: representation 'relative to the current end-effector pose' vs ['absolute wrist poses']; an adapter is needed"
+        ],
+        "unverifiable": [],
+        "replace_role": null
+      },
+      {
+        "id": "I5",
+        "expected": "COMPATIBLE",
+        "software": "GR00T_N1_7_G1_AppleToPlate",
+        "configuration": "G1_GR00T_AppleToPlate_Sim",
+        "verdict": "COMPATIBLE",
+        "problems": [],
+        "unverifiable": [],
+        "replace_role": null
+      },
+      {
+        "id": "I6",
+        "expected": "INCOMPATIBLE",
+        "software": "GEAR_SONIC",
+        "configuration": "G1_GR00T_AppleToPlate_Sim",
+        "verdict": "INCOMPATIBLE",
+        "problems": [
+          "input JointPosition (joint-position, unitree-g1/body-29) has no counterpart",
+          "input JointVelocity (joint-velocity, unitree-g1/body-29) has no counterpart",
+          "input RootAngularVelocity (base-angular-velocity, unitree-g1/pelvis) has no counterpart",
+          "input Gravity (projected-gravity, unitree-g1/pelvis) has no counterpart",
+          "input MotionTokens (motion-command-token, unitree-g1/body) has no counterpart",
+          "output JointTargets (joint-position-target, unitree-g1/body-29) has no counterpart"
+        ],
+        "unverifiable": [],
+        "replace_role": "whole-body-controller"
+      },
+      {
+        "id": "I7",
+        "expected": "INCOMPATIBLE",
+        "software": "Unitree_XRTeleoperate_R1A5_ArmIK",
+        "configuration": "R1_Dex1_HeadCam_Physical",
+        "verdict": "INCOMPATIBLE",
+        "problems": [
+          "input EETargets: representation 'absolute wrist poses' vs ['relative to the current end-effector pose']; an adapter is needed"
+        ],
+        "unverifiable": [],
+        "replace_role": null
+      }
+    ]
+  },
+  "summary": {
+    "aasx_readback": "21/21",
+    "declaration_only_aasx": {
+      "as_expected": "14/14",
+      "accepted": [
+        "Q1",
+        "Q2",
+        "Q4",
+        "Q5",
+        "Q7",
+        "Q8",
+        "Q9",
+        "Q10",
+        "Q12",
+        "Q13",
+        "Q14"
+      ],
+      "accepted_without_full_evidence": [
+        "Q1",
+        "Q2",
+        "Q5",
+        "Q7",
+        "Q8",
+        "Q9",
+        "Q10",
+        "Q14"
+      ]
+    },
+    "basyx": "21/21",
+    "declaration_only_basyx": {
+      "as_expected": "14/14",
+      "accepted": [
+        "Q1",
+        "Q2",
+        "Q4",
+        "Q5",
+        "Q7",
+        "Q8",
+        "Q9",
+        "Q10",
+        "Q12",
+        "Q13",
+        "Q14"
+      ],
+      "accepted_without_full_evidence": [
+        "Q1",
+        "Q2",
+        "Q5",
+        "Q7",
+        "Q8",
+        "Q9",
+        "Q10",
+        "Q14"
+      ]
+    },
+    "basyx_equals_aasx": "21/21"
+  }
+}
