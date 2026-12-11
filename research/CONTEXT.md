@@ -19,7 +19,7 @@ Three public cases on two platforms with five configurations; sources and gaps i
 
 ## Environment
 
-- Manuscript: ETFA 2027 regular paper (Fang Gu, Markus Rentschler, Emre Selbuz), IEEEtran, eight pages. `paper/` is a Git checkout of the Overleaf project [6b1bc64ddf1b46f42757666b](https://www.overleaf.com/project/6b1bc64ddf1b46f42757666b) (`git pull` / `git push` to sync); the earlier project 6b19707ab09fad2aa5669535 has no Git access and is no longer synced. Venue limits: [LANDSCAPE](LANDSCAPE.md#etfa-venue-conventions).
+- Manuscript: INDIN 2027 full paper (Fang Gu, Markus Rentschler, Emre Selbuz), IEEEtran, six pages; the eight-page ETFA version is `paper/` commit `826c260`. Venue limits: [INDIN](LANDSCAPE.md#indin-venue-conventions), [ETFA](LANDSCAPE.md#etfa-venue-conventions). `paper/` is a Git checkout of the Overleaf project [6b1bc64ddf1b46f42757666b](https://www.overleaf.com/project/6b1bc64ddf1b46f42757666b) (`git pull` / `git push` to sync); the earlier project 6b19707ab09fad2aa5669535 has no Git access and is no longer synced.
 - Repository: public [gufarui/AAS-Robotics](https://github.com/gufarui/AAS-Robotics), public sources only. History before 10 December 2026 and run 1 are in the private repository `gufarui/AAS-Robotics-private`; the first public history (commits `144fbc3` to `6357be7`, tags `etfa2027-draft1` to `draft3`, referenced by runs 2–5) is a Git bundle in `~/Desktop/AAS-Robotics-history-backup/`.
 - Zotero collection `AAS-Robotics` (key `S36GU7YJ`). Automatic additions: off. Pending proposals: add da Silva et al. (2026) and Richard et al. (ETFA 2025), both cited in the manuscript. [Novelty check](LANDSCAPE.md#closest-prior-work-and-novelty)
 
@@ -32,7 +32,7 @@ Three public cases on two platforms with five configurations; sources and gaps i
 | 3. Submodels and field dictionary | Design v0.2, proposal. [Design](designs/aas-submodels.md) |
 | 4. Instances and validation | Complete. [Validation](experiments/aas-instance-validation.md) |
 | 5. Reuse check | Held-out C3 done; factory case pending |
-| 6. Manuscript | Draft ready for co-author review in Overleaf; artifact tag `etfa2027-draft3` |
+| 6. Manuscript | Six-page INDIN draft ready for co-author review in Overleaf |
 
 ## Key decisions
 
@@ -43,10 +43,14 @@ Three public cases on two platforms with five configurations; sources and gaps i
 - `paper/` stays out of the public repository until the authors agree on a version; the public history was restarted without it (project lead, 10 Dec 2026).
 - Payload is a continuous quantity, so the C2a evaluation covers 0–3 kg (project lead, 10 Dec 2026).
 - The manuscript states what the model and checks do and carries no limitations section or disclaimer passages; open gaps appear as next steps in the conclusion (project lead, 10 Dec 2026).
+- Submit first to INDIN 2027 as a six-page full paper, framed for Physical AI in industrial systems; ETFA 2027 is the fallback (project lead, 11 Dec 2026).
+- IDTA 02022 Wireless Communication stays in related work, Table I and the next steps, not in the model, because no case has wireless-link data (project lead, 11 Dec 2026).
+- AI-use statement: Claude polished the language of the whole manuscript, corrected grammar and wording, and revised the figures (project lead, 11 Dec 2026).
 - Manuscript style: American spelling, requirements R1–R6, robots always written Unitree R1 and Unitree G1 (project lead).
 
 ## Next steps and blockers
 
+- Submit to INDIN 2027 by 12 January 2027 through ConfComm; register early, because the homepage countdown already reads closed. Candidate track: Special Session "Resilient and Collaborative Physical AI for Industrial Systems", else T05.
 - Ask Markus Rentschler and Emre Selbuz to review the draft, especially the contribution scope, the `CapabilityRealizedBy` adaptation, and the product-level proposals.
 - Before any preprint: co-author consent on version, author data and license; an arXiv build check; verifying the OPC 40010-1 reference and the IDTA template versions and URLs in the bibliography; direct searches in Google Scholar and IEEE Xplore.
 - Independent request sets and a factory case.

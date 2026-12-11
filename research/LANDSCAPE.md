@@ -59,6 +59,14 @@ The 10 December 2026 follow-up checked the Zotero collection, used public web se
 
 [arXiv:2208.01273](https://arxiv.org/abs/2208.01273) · [DOI 10.1145/3652620.3688262](https://doi.org/10.1145/3652620.3688262) · [arXiv:2203.00538](https://arxiv.org/abs/2203.00538) · [arXiv:2602.16499](https://arxiv.org/abs/2602.16499) · [arXiv:2609.17084](https://arxiv.org/abs/2609.17084) · [arXiv:2608.09892](https://arxiv.org/abs/2608.09892) · [DOI 10.1016/j.aei.2026.105045](https://doi.org/10.1016/j.aei.2026.105045)
 
+## INDIN venue conventions
+
+Question: what does IEEE INDIN 2027 require of a full paper, and which session fits this paper? Checked 11 December 2026 on the [INDIN 2027 site](https://indin2027.ieee-ies.org/), its [author page](https://indin2027.ieee-ies.org/for_authors/index.html) and [program page](https://indin2027.ieee-ies.org/program/index.html).
+
+**Call and limits.** Lisbon, 10 to 14 May 2027; full papers due 12 January 2027, notification 16 February, camera-ready 2 March. Six pages including references and a 2 MB PDF; up to two extra pages for a fee that the site does not state. IEEE two-column template, single-blind review, submission through IES ConfComm, PDF eXpress mandatory for accepted papers. The pages state no preprint policy and no AI-use rule; IEEE requires AI-generated content to be disclosed in the acknowledgments, naming the system and sections, while grammar-only editing is exempt but disclosure is recommended ([IEEE author policy](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/)).
+
+**Sessions that fit this paper.** Special Session "Resilient and Collaborative Physical AI for Industrial Systems" (Piardi, Sakurada, Queiroz, Leitão) is the only session naming AAS-based integration, under digital twins, and also lists industrial communications and interoperability and benchmarks and testbeds. Special sessions are reviewed like regular papers and need five accepted papers from three institutions in two countries, otherwise accepted papers move to a regular track. Regular alternatives: T05 Industrial Digitalization, Digital Twins, Big Data and Analytics; T03 Robotics and Mechatronics; T06 Industrial System Architectures and Software Engineering.
+
 ## ETFA venue conventions
 
 Question: what do ETFA reviewers expect from a regular paper on AAS modeling, calibrated on the most recent edition, ETFA 2026 (Västerås, 8 to 11 September 2026)? Checked 10 December 2026 on the ETFA 2026 site, its published program and open-access author versions.
