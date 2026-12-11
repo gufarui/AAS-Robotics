@@ -52,5 +52,5 @@ Three public cases on two platforms with five configurations; sources and gaps i
 
 - Submit to INDIN 2027 by 12 January 2027 through ConfComm; register early, because the homepage countdown already reads closed. Candidate track: Special Session "Resilient and Collaborative Physical AI for Industrial Systems", else T05.
 - Ask Markus Rentschler and Emre Selbuz to review the draft, especially the contribution scope, the `CapabilityRealizedBy` adaptation, and the product-level proposals.
-- Before any preprint: co-author consent on version, author data and license; an arXiv build check; verifying the OPC 40010-1 reference and the IDTA template versions and URLs in the bibliography; direct searches in Google Scholar and IEEE Xplore.
+- Before any preprint: co-author consent on version, author data and license; an arXiv build check; direct searches in Google Scholar and IEEE Xplore.
 - Independent request sets and a factory case.
