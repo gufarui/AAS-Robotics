@@ -57,7 +57,7 @@ Pending proposals (10 December 2026): add da Silva et al. (2026) for direct over
 
 ## Next step
 
-Ask Markus Rentschler and Emre Selbuz to review the rewritten draft, especially the scope of the contribution, the `CapabilityRealizedBy` adaptation and whether the product-level proposals belong in the main text. The public ORCID API confirms Markus's current identifier. Confirm author metadata, funding text and consent before posting.
+Ask Markus Rentschler and Emre Selbuz to review the rewritten draft, especially the scope of the contribution, the `CapabilityRealizedBy` adaptation and whether the product-level proposals belong in the main text. The public ORCID API confirms Markus's identifier and Emre's (0009-0002-8023-3615, supplied by Emre on 11 December 2026); all three authors now carry an ORCID in the draft. Confirm author metadata, funding text and consent before posting.
 
 The review's case-source and evidence-query issues were resolved in run 3 and the revised draft. Before any preprint: co-author consent on the version, author data and license, an arXiv build check, and searches in Scholar and IEEE Xplore (still not done directly). A factory case modeled by someone outside the design team remains the external reuse test.
 
