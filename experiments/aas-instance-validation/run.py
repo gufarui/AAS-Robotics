@@ -22,14 +22,16 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 from humanoid_aas import io, schema  # noqa: E402
 from humanoid_aas.builder import build  # noqa: E402
-from humanoid_aas.cases import common, g1_gr00t, g1_sonic, r1_xsoma  # noqa: E402
+from humanoid_aas.cases import common, g1_gr00t, g1_sonic, hmnd_siemens, r1_xsoma  # noqa: E402
+from humanoid_aas.mutation import mutation_test, request_grid  # noqa: E402
 from humanoid_aas.query import Store, check_interface, declaration_check, query  # noqa: E402
-from test_cases import DECLARATION_ONLY, INTERFACES, QUERIES  # noqa: E402
+from test_cases import ALL_SHELLS, DECLARATION_ONLY, INTERFACES, QUERIES  # noqa: E402
 
 CASES = {
     "C1 G1 + GR00T (VLA + WBC, sim)": [common.G1_ID] + [s["id"] for s in g1_gr00t.SHELLS],
     "C2 R1 + XSoma/IK/WLA (layered; sim and physical)": [common.R1_ID] + [s["id"] for s in r1_xsoma.SHELLS],
     "C3 G1 + GEAR-SONIC (RL tracking, physical and sim; held out)": [common.G1_ID] + [s["id"] for s in g1_sonic.SHELLS],
+    "C4 HMND 01 at Siemens Erlangen (industrial, physical; held out)": [s["id"] for s in hmnd_siemens.SHELLS],
 }
 
 
@@ -107,7 +109,7 @@ def main() -> None:
 
     out_dir = ROOT / "results" / "aas-instance-validation" / args.run
     out_dir.mkdir(parents=True, exist_ok=True)
-    b = build(common.PLATFORMS + g1_gr00t.SHELLS + r1_xsoma.SHELLS + g1_sonic.SHELLS)
+    b = build(ALL_SHELLS)
     aasx_path = out_dir / "humanoid-cases.aasx"
     if args.export_only or not aasx_path.exists():
         io.write_aasx(b.store, aasx_path)   # otherwise keep the file that BaSyx loaded
@@ -118,7 +120,8 @@ def main() -> None:
     reread = Store(io.read_aasx(aasx_path))
     results = {
         "code": {p: sha(ROOT / p) for p in ["src/humanoid_aas/schema.py", "src/humanoid_aas/builder.py",
-                                            "src/humanoid_aas/query.py", "tests/test_cases.py"]},
+                                            "src/humanoid_aas/query.py", "src/humanoid_aas/mutation.py",
+                                            "tests/test_cases.py"]},
         "git_head": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True,
                                    text=True).stdout.strip(),
         "aasx": {"file": aasx_path.name, "sha256": sha(aasx_path), "bytes": aasx_path.stat().st_size,
@@ -128,8 +131,12 @@ def main() -> None:
         "value_status_counts": unknown_values(b),
         "aasx_readback": run_queries(reread),
     }
+    results["request_grid_aasx"] = request_grid(reread)
+    results["mutation_test"] = mutation_test(ALL_SHELLS)
     if args.basyx:
-        results["basyx"] = {"url": args.basyx, **run_queries(Store(io.load_rest(args.basyx)))}
+        basyx_store = Store(io.load_rest(args.basyx))
+        results["basyx"] = {"url": args.basyx, **run_queries(basyx_store)}
+        results["request_grid_basyx"] = request_grid(basyx_store)
 
     def agree(block):
         return sum(q["verdict"] == q["expected"] for q in block["queries"] + block["interfaces"]), \
@@ -150,6 +157,9 @@ def main() -> None:
             results["aasx_readback"]["queries"] + results["aasx_readback"]["interfaces"],
             results["basyx"]["queries"] + results["basyx"]["interfaces"])]
         results["summary"]["basyx_equals_aasx"] = f"{sum(same)}/{len(same)}"
+    results["summary"]["mutation_test"] = f"{results['mutation_test']['detected']}/{results['mutation_test']['mutants']}"
+    g = results["request_grid_aasx"]
+    results["summary"]["request_grid"] = f"{g['accepted_not_evidenced']}/{g['accepted']} accepted without EVIDENCED, {g['requests']} requests"
     (out_dir / "results.json").write_text(json.dumps(results, indent=2, default=str))
     print(json.dumps(results["summary"], indent=2))
     print(json.dumps({k: v for k, v in results["reuse"].items() if k != "fields_unused"}, indent=2)[:3000])
