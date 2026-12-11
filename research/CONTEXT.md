@@ -33,7 +33,7 @@ Four public cases on three platforms with six configurations; sources and gaps i
 | 3. Submodels and field dictionary | Design v0.2, proposal. [Design](designs/aas-submodels.md) |
 | 4. Instances and validation | Complete. [Validation](experiments/aas-instance-validation.md) |
 | 5. Reuse check | Held-out C3 and industrial C4 done; request grid and mutation test done; factory case pending |
-| 6. Manuscript | Submitted to INDIN 2027, track TT5, as INDIN27-000069 on 11 December 2026; the submitted PDF was replaced the same day by the revision with run 7 and capability ontologies (`paper/` `78f1b58`) and can be edited until 12 January 2027; notification due 16 February 2027 |
+| 6. Manuscript | Submitted to INDIN 2027, track TT5, as INDIN27-000069 on 11 December 2026; the submitted PDF was replaced the same day by the revision with run 7 and capability ontologies (`paper/` `5f4dcee`) and can be edited until 12 January 2027; notification due 16 February 2027 |
 
 ## Key decisions
 
