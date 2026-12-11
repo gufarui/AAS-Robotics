@@ -32,7 +32,7 @@ Three public cases on two platforms with five configurations; sources and gaps i
 | 3. Submodels and field dictionary | Design v0.2, proposal. [Design](designs/aas-submodels.md) |
 | 4. Instances and validation | Complete. [Validation](experiments/aas-instance-validation.md) |
 | 5. Reuse check | Held-out C3 done; factory case pending |
-| 6. Manuscript | Six-page INDIN draft ready for co-author review in Overleaf |
+| 6. Manuscript | Submitted to INDIN 2027, track TT5, as INDIN27-000069 on 11 December 2026 (PDF built from `paper/` commit `8aedc59`); notification due 16 February 2027 |
 
 ## Key decisions
 
@@ -50,7 +50,7 @@ Three public cases on two platforms with five configurations; sources and gaps i
 
 ## Next steps and blockers
 
-- Submit to INDIN 2027 by 12 January 2027 through ConfComm; register early, because the homepage countdown already reads closed. Candidate track: Special Session "Resilient and Collaborative Physical AI for Industrial Systems", else T05.
-- Ask Markus Rentschler and Emre Selbuz to review the draft, especially the contribution scope, the `CapabilityRealizedBy` adaptation, and the product-level proposals.
+- Await the INDIN decision (16 February 2027); if accepted, camera-ready with PDF eXpress by 2 March 2027, otherwise revise the eight-page version for ETFA 2027.
+- Confirm with Markus Rentschler the venue of Rentschler et al. (2026), cited as EI2N 2026 while the extended-version file is named IN4PL2026.
 - Before any preprint: co-author consent on version, author data and license; an arXiv build check; direct searches in Google Scholar and IEEE Xplore.
 - Independent request sets and a factory case.
