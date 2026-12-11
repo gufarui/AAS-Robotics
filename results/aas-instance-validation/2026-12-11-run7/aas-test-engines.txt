@@ -1,0 +1,23 @@
+/private/tmp/claude-501/s/709495016701/scratchpad/ate/lib/python3.12/site-packages/fences/regex/parse.py:217: SyntaxWarning: invalid escape sequence '\w'
+  '\w': 'hello',
+/private/tmp/claude-501/s/709495016701/scratchpad/ate/lib/python3.12/site-packages/fences/regex/parse.py:218: SyntaxWarning: invalid escape sequence '\W'
+  '\W': '42',
+/private/tmp/claude-501/s/709495016701/scratchpad/ate/lib/python3.12/site-packages/fences/regex/parse.py:219: SyntaxWarning: invalid escape sequence '\d'
+  '\d': '42',
+/private/tmp/claude-501/s/709495016701/scratchpad/ate/lib/python3.12/site-packages/fences/regex/parse.py:220: SyntaxWarning: invalid escape sequence '\D'
+  '\D': 'world',
+/private/tmp/claude-501/s/709495016701/scratchpad/ate/lib/python3.12/site-packages/fences/core/util.py:51: SyntaxWarning: invalid escape sequence '\m'
+  ROW_DELIMITER = '\midrule'
+[92mChecking AASX package[0m
+   [92mChecking [Content_Types].xml[0m
+   [92mChecking relationships[0m
+      [92mChecking root relationship[0m
+         [92mRelationship aasx/aasx-origin is of type http://admin-shell.io/aasx/relationships/aasx-origin[0m
+         [92mChecking relationships of aasx/aasx-origin[0m
+            [92mRelationship aasx/data.json is of type http://admin-shell.io/aasx/relationships/aas-spec[0m
+            [92mChecking relationships of aasx/data.json[0m
+   [92mChecking files[0m
+      [92mChecking aasx/data.json[0m
+         [92mCheck[0m
+            [92mCheck meta model[0m
+            [92mCheck constraints[0m

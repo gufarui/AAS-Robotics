@@ -10,11 +10,12 @@ Markus Rentschler invited the project lead; his paper on software and service mo
 
 ## Cases
 
-Three public cases on two platforms with five configurations; sources and gaps in [LANDSCAPE](LANDSCAPE.md#humanoid-reference-cases), instances in `src/humanoid_aas/cases/`.
+Four public cases on three platforms with six configurations; sources and gaps in [LANDSCAPE](LANDSCAPE.md#humanoid-reference-cases), instances in `src/humanoid_aas/cases/`.
 
 - **C1** Unitree G1, GR00T N1.7 apple-to-plate above a whole-body controller (simulation, vendor evidence).
 - **C2** Unitree R1 with Dex1-1 grippers: C2a simulation with the XSoma RL leg policy (project evidence); C2b physical, planned stack of public components, no evidence.
 - **C3** Unitree G1, GEAR-SONIC RL motion tracking, physical and simulation (author evidence); held out from the dictionary design.
+- **C4** Humanoid HMND 01 wheeled Alpha, tote handling at the Siemens Erlangen electronics factory (vendor-reported, from the Siemens press release of 16 April 2026); held out.
 - **Factory cases** (G1, R1, possibly Waveye; product unverified): pending data. A factory case modeled by someone outside the design team is the strongest remaining reuse test.
 
 ## Environment
@@ -31,7 +32,7 @@ Three public cases on two platforms with five configurations; sources and gaps i
 | 2. Public reference cases | Complete; factory cases pending |
 | 3. Submodels and field dictionary | Design v0.2, proposal. [Design](designs/aas-submodels.md) |
 | 4. Instances and validation | Complete. [Validation](experiments/aas-instance-validation.md) |
-| 5. Reuse check | Held-out C3 done; factory case pending |
+| 5. Reuse check | Held-out C3 and industrial C4 done; request grid and mutation test done; factory case pending |
 | 6. Manuscript | Submitted to INDIN 2027, track TT5, as INDIN27-000069 on 11 December 2026 (PDF built from `paper/` commit `8aedc59`); notification due 16 February 2027 |
 
 ## Key decisions
