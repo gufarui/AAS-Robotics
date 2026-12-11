@@ -22,7 +22,7 @@ Four public cases on three platforms with six configurations; sources and gaps i
 
 - Manuscript: INDIN 2027 full paper (Fang Gu, Markus Rentschler, Emre Selbuz), IEEEtran, six pages; the eight-page ETFA version is `paper/` commit `826c260`. Venue limits: [INDIN](LANDSCAPE.md#indin-venue-conventions), [ETFA](LANDSCAPE.md#etfa-venue-conventions). `paper/` is a Git checkout of the Overleaf project [6b1bc64ddf1b46f42757666b](https://www.overleaf.com/project/6b1bc64ddf1b46f42757666b) (`git pull` / `git push` to sync); the earlier project 6b19707ab09fad2aa5669535 has no Git access and is no longer synced.
 - Repository: public [gufarui/AAS-Robotics](https://github.com/gufarui/AAS-Robotics), public sources only. History before 10 December 2026 and run 1 are in the private repository `gufarui/AAS-Robotics-private`; the first public history (commits `144fbc3` to `6357be7`, tags `etfa2027-draft1` to `draft3`, referenced by runs 2–5) is a Git bundle in `~/Desktop/AAS-Robotics-history-backup/`.
-- Zotero collection `AAS-Robotics` (key `S36GU7YJ`). Automatic additions: off. Pending proposals: add the seven capability-ontology sources and the Siemens press release now cited in the manuscript (IEEE 1872.2-2021, Gonçalves et al. 2021, Diedrich et al. 2022, Bock et al. 2025, Köcher et al. 2023, Vieira da Silva et al. 2023, Weser et al. 2020). [Capability ontologies](LANDSCAPE.md#capability-ontologies)
+- Zotero collection `AAS-Robotics` (key `S36GU7YJ`). Automatic additions: off. Pending proposals: none.
 
 ## Plan and current progress
 
