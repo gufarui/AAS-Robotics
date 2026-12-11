@@ -15,9 +15,8 @@ CLAUDE.md                      Imports the same rules
 .claude/skills/                Links to the same skills
 research/
   WORKFLOW.md                  Research outputs and where to record them
-  CONTEXT.md                   Plan, milestones, current progress, and next steps
+  CONTEXT.md                   Plan, current progress, next steps, and key decisions
   LANDSCAPE.md                 Literature and technical evidence
-  LOG.md                       Key changes and links to results
   designs/<topic>.md           Substantive research and technical designs
   experiments/<experiment>.md  Plans, criteria, and interpretation
 src/                           Project code and reusable components
@@ -30,7 +29,7 @@ paper/                         Manuscripts and bibliography files
 
 For a request to compare three options and propose a validation plan, the agent records the evidence, trade-offs, proposed experiments, and current progress. Running the experiment adds results and run details to the same record. [Research workflow](research/WORKFLOW.md)
 
-Update existing topic and experiment records first. Keep the overall plan and status in `research/CONTEXT.md`. A planned experiment starts with its research record. Create code, experiment, and results directories when the deliverable calls for them. [File creation rules](research/WORKFLOW.md#file-creation-rules)
+Update existing topic and experiment records first. Each fact is recorded once and linked elsewhere; records hold the current state and Git holds the history. Keep the overall plan, status, and key decisions in `research/CONTEXT.md`. A planned experiment starts with its research record. Create code, experiment, and results directories when the deliverable calls for them. [File creation rules](research/WORKFLOW.md#file-creation-rules)
 
 ## Research skills
 

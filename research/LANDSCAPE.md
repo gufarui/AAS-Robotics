@@ -63,7 +63,7 @@ The 10 December 2026 follow-up checked the Zotero collection, used public web se
 
 Question: what do ETFA reviewers expect from a regular paper on AAS modeling, calibrated on the most recent edition, ETFA 2026 (Västerås, 8 to 11 September 2026)? Checked 10 December 2026 on the ETFA 2026 site, its published program and open-access author versions.
 
-**Call and limits.** Regular papers 6 to 8 pages, maximum 8, under 5 may be rejected; work-in-progress papers 4 pages including references; IEEE conference template unmodified, A4 preferred; CrossCheck screening; PDF eXpress for camera-ready. The author instructions do not state the review mode. [ETFA 2026 author instructions](https://etfa2026.ieee-ies.org/for_authors/index.html)
+**Call and limits.** ETFA 2027 (Pisa, 7 to 10 September 2027) has no call yet; assume the 2026 limits. Regular papers 6 to 8 pages, maximum 8, under 5 may be rejected; work-in-progress papers 4 pages including references; IEEE conference template unmodified, A4 preferred; CrossCheck screening; PDF eXpress for camera-ready. The author instructions do not state the review mode. [ETFA 2026 author instructions](https://etfa2026.ieee-ies.org/for_authors/index.html)
 
 **Sessions that fit this paper.** Track TT01 "Asset Administration Shell and Digital Representations for Industry 4.0", Special Session SS06 "Capability- and Skill-based Engineering of Manufacturing Systems", TT04 "Digital Twins, Virtual Commissioning, and Asset Administration Shells", TT07 "Intelligent Robots and Systems", and the ImplAAS workshop, where Markus Rentschler presented. [ETFA 2026 program sheet](https://docs.google.com/spreadsheets/d/e/2PACX-1vT5WU5dGyZjaKif1JwaHmLtMBvn-v-IhlKi8Iwut4yrkFmv-luGH-LqYvzutQ3wXw/pubhtml)
 
@@ -79,21 +79,3 @@ Question: what do ETFA reviewers expect from a regular paper on AAS modeling, ca
 **Close papers identified in the program, full text not accessible on 10 December 2026:** Simon, Legler, Rübel, Ruskowski, "From Manufacturing Data to Evidence-Aware Capability Effects" (WiP); Persson, Andersson, Larsson, "Teaching a Humanoid an Industrial Kitting Task with Vision-Language-Action Policies" (TT07a, WiP slot); Otto et al., "Semantic Quality of AAS Submodel Templates: Dataset and LLM-Based Validation Approach" (TT01a); Nowinski, Chen, Wortmann, "Change Impact Analysis in Virtual Commissioning: Unified Continuous Parameterization of Robotic Systems" (TT04b); Gill, da Silva, Topalis, Gehlhoff, "Extending the Capability-Skill Paradigm to Digital Twins and Large Language Models" (SS06); Witucki, Barth, "Automatic Generation of Finite State Machines for Modular Robot Systems" (SS06b). Content unverified beyond titles and sessions.
 
 **Conventions.** Concept or model-extension papers framed by an industrial interoperability need; requirements, claims or a research question stated in the introduction and answered section by section; evaluation by prototype, representative scenarios or cross-case comparison, without trial statistics; AAS listings, explorer screenshots and comparison tables rather than teaser figures; recommendations to standardization bodies; related work of about one column, grouped by theme.
-
-
-## Claims in the ETFA 2027 manuscript draft
-
-Question: which factual claims in the Overleaf draft (see [CONTEXT](CONTEXT.md#target-manuscript)) hold against primary sources? Checked 10 December 2026.
-
-| Claim | Result | Source |
-| --- | --- | --- |
-| IEEE Humanoid Study Group pathway study, September 2025, classifies by function with integer levels rather than defining "humanoid" | Holds. Levels 0 to 4 for manipulation, locomotion, human interaction, interaction complexity; 0 to 5 for interaction type; classes 0 to 4 for reason for human form. The study calls the levels examples. The draft's HumanoidClassification omits the behavior dimensions (dynamic behavior generation, dynamic payload compensation, applied learning, locomotion planning, e-stop behavior). Applied learning is the dimension closest to our control-stack layers | [Report PDF](https://www.therobotreport.com/wp-content/uploads/2025/09/IEEE-Humanoid-Report-of-Future-Standards-Development.pdf) |
-| ISO/CD 25785-1 is a committee draft for dynamically stable industrial mobile robots | Holds (status: under development) | [ISO 91469](https://www.iso.org/standard/91469.html) |
-| IEEE 1872-2015 inactive-reserved since March 2026 | Holds (inactivated 26 March 2026); a revision P1872 is an active project, which the draft does not mention | [IEEE SA](https://standards.ieee.org/ieee/1872/5354/) |
-| Kim et al.: 84 % of twin data reused after a configuration change | Holds | [Abstract](https://pure.korea.ac.kr/en/publications/an-aas-based-digital-twin-framework-for-model-reusability-and-app/) |
-| Ellwein et al., Production Engineering, vol. 20, no. 1 | Title and authors hold; the article is vol. 20, article 23 (2026). It is a different paper from arXiv:2602.16499 | [DOI 10.1007/s11740-025-01378-3](https://doi.org/10.1007/s11740-025-01378-3) |
-
-Venue: the ETFA 2027 site (Pisa, 7 to 10 September 2027) has no call for papers yet. ETFA 2026 allowed regular papers of 6 to 8 pages (maximum 8, under 5 may be rejected) and work-in-progress papers of 4 pages including references; assume the same until the 2027 call appears. [ETFA 2027](https://etfa2027.ieee-ies.org/) · [ETFA 2026 author instructions](https://etfa2026.ieee-ies.org/for_authors/index.html)
-
-Not checked: the remaining references of the draft (CSS model, Volkmann, Tantik and Anderl, Järvenpää, Dietrich, Stolze, Uhl, OPC 40010-1, CycloneDX, IDTA template versions and URLs).
-

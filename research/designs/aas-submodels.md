@@ -1,6 +1,6 @@
 # AAS modeling design for humanoid robots
 
-Status: proposal, version 0.2 (9 December 2026). Implemented in `src/humanoid_aas/` and checked on three cases, one held out from the design. Used in the ETFA 2027 manuscript (`paper/`). Not yet reviewed by Markus Rentschler or with factory data. [Project scope](../CONTEXT.md) · [Validation record](../experiments/aas-instance-validation.md) · [Sources](../LANDSCAPE.md#humanoid-reference-cases)
+Status: proposal, version 0.2 (9 December 2026). Implemented in `src/humanoid_aas/` and used in the ETFA 2027 manuscript; not yet reviewed by Markus Rentschler or tested with factory data. [Project scope](../CONTEXT.md) · [Validation record](../experiments/aas-instance-validation.md) · [Sources](../LANDSCAPE.md#humanoid-reference-cases)
 
 ## Problem
 
@@ -26,8 +26,6 @@ Each case uses three kinds of shells.
 | Configuration | Instance | HierarchicalStructures (IDTA 02011), HumanoidConfiguration, CapabilityDescription (IDTA 02020), CapabilityEvidence | A configured robot in an environment running a specific control stack |
 
 The configuration is the unit that capabilities and evidence attach to. A simulation model and a physical robot are separate configurations, as are two simulation models of the same platform. This choice decides whether evidence carries over, so it is explicit.
-
-![Model structure](../../paper/figures/model-structure.svg)
 
 ### Decisions
 
@@ -83,10 +81,9 @@ The implementation builds AAS objects with the BaSyx Python SDK 2.2.0, validates
 
 ## Verification and falsification
 
-The design is falsified for a case if instantiating it needs a structural change (a new element path) rather than a new vocabulary term, or if a query verdict contradicts the case sources. The [validation record](../experiments/aas-instance-validation.md) reports the result for three cases: the held-out case needed three vocabulary terms and no structural change, and all planned checks returned the expected verdict from AASX and from BaSyx (19 / 19 in run 2, which uses public sources only).
+The design is falsified for a case if instantiating it needs a structural change (a new element path) rather than a new vocabulary term, or if a query verdict contradicts the case sources. Current result: [validation record](../experiments/aas-instance-validation.md#current-result-run-6).
 
 Open points:
-- The held-out case was chosen and written by the same designer after the cases that shaped the dictionary. A factory case written by someone else is the stronger test.
 - C3 showed two expressiveness gaps that v0.2 does not fix: no field for variability across repeated evaluations (mean and spread), and no way to state that a simulation and a physical record come from the same evaluation protocol.
 - Body scopes are strings, so equivalent scopes across platforms never match. A SameAs mapping between scopes would allow cross-embodiment checks.
 - Constraint semantics (IDTA 02020 ConstraintSet) and transition constraints are not used yet.
