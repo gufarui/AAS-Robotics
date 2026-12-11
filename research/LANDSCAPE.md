@@ -60,6 +60,16 @@ The 10 December 2026 follow-up checked the Zotero collection, used public web se
 
 [arXiv:2208.01273](https://arxiv.org/abs/2208.01273) · [DOI 10.1145/3652620.3688262](https://doi.org/10.1145/3652620.3688262) · [arXiv:2203.00538](https://arxiv.org/abs/2203.00538) · [arXiv:2602.16499](https://arxiv.org/abs/2602.16499) · [arXiv:2609.17084](https://arxiv.org/abs/2609.17084) · [arXiv:2608.09892](https://arxiv.org/abs/2608.09892) · [DOI 10.1016/j.aei.2026.105045](https://doi.org/10.1016/j.aei.2026.105045)
 
+## Capability ontologies
+
+Question: which ontologies can give the model's task classes and conditions shared semantics? Checked 11 December 2026 on the IEEE SA pages, Crossref and the RWTH records, from references suggested by Markus Rentschler.
+
+**Conclusion.** The CSS model of Plattform Industrie 4.0 is the most direct fit, because IDTA 02020 builds on it: its reference model represents capabilities as OWL classes with restrictions and takes class hierarchies from DIN 8580 or VDI 2860, so task classes from it would let the query match by subsumption instead of equality. IEEE 1872 (CORA) and 1872.2 (AuR) give general robotics vocabulary, including agent capabilities, but describe devices and abstract functions rather than callable interfaces.
+
+**Sources.** [IEEE 1872-2015](https://standards.ieee.org/ieee/1872/5354/) (inactive-reserved since 26 March 2026; revision [P1872](https://standards.ieee.org/ieee/1872/12250) authorized 10 September 2025) · [IEEE 1872.2-2021](https://standards.ieee.org/standard/1872_2-2021.html) (extends 1872-2015, BSD 3-Clause) · Gonçalves et al., [RAM 28(3) 2021](https://doi.org/10.1109/MRA.2021.3095993) · Diedrich et al., [CSS discussion paper, October 2022](https://publications.rwth-aachen.de/record/861160/) · Köcher et al., [at 71(2) 2023](https://doi.org/10.1515/auto-2022-0117) · Bock et al., [CSS model extensions, 2025](https://publications.rwth-aachen.de/record/1020202) · Vieira da Silva et al., [at 71(2) 2023](https://doi.org/10.1515/auto-2022-0122) (CSS for heterogeneous autonomous robots; notes that the CORA-based ROSETTA ontology lacks interfaces) · Weser et al., [ETFA 2020](https://doi.org/10.1109/ETFA46521.2020.9212104).
+
+**Gap.** The AuR capability definition was read in 2019 working-group material, not in the standard text.
+
 ## INDIN venue conventions
 
 Question: what does IEEE INDIN 2027 require of a full paper, and which session fits this paper? Checked 11 December 2026 on the [INDIN 2027 site](https://indin2027.ieee-ies.org/), its [author page](https://indin2027.ieee-ies.org/for_authors/index.html) and [program page](https://indin2027.ieee-ies.org/program/index.html).

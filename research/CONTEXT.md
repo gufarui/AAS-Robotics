@@ -22,7 +22,7 @@ Four public cases on three platforms with six configurations; sources and gaps i
 
 - Manuscript: INDIN 2027 full paper (Fang Gu, Markus Rentschler, Emre Selbuz), IEEEtran, six pages; the eight-page ETFA version is `paper/` commit `826c260`. Venue limits: [INDIN](LANDSCAPE.md#indin-venue-conventions), [ETFA](LANDSCAPE.md#etfa-venue-conventions). `paper/` is a Git checkout of the Overleaf project [6b1bc64ddf1b46f42757666b](https://www.overleaf.com/project/6b1bc64ddf1b46f42757666b) (`git pull` / `git push` to sync); the earlier project 6b19707ab09fad2aa5669535 has no Git access and is no longer synced.
 - Repository: public [gufarui/AAS-Robotics](https://github.com/gufarui/AAS-Robotics), public sources only. History before 10 December 2026 and run 1 are in the private repository `gufarui/AAS-Robotics-private`; the first public history (commits `144fbc3` to `6357be7`, tags `etfa2027-draft1` to `draft3`, referenced by runs 2–5) is a Git bundle in `~/Desktop/AAS-Robotics-history-backup/`.
-- Zotero collection `AAS-Robotics` (key `S36GU7YJ`). Automatic additions: off. Pending proposals: none.
+- Zotero collection `AAS-Robotics` (key `S36GU7YJ`). Automatic additions: off. Pending proposals: add the seven capability-ontology sources and the Siemens press release now cited in the manuscript (IEEE 1872.2-2021, Gonçalves et al. 2021, Diedrich et al. 2022, Bock et al. 2025, Köcher et al. 2023, Vieira da Silva et al. 2023, Weser et al. 2020). [Capability ontologies](LANDSCAPE.md#capability-ontologies)
 
 ## Plan and current progress
 
@@ -33,7 +33,7 @@ Four public cases on three platforms with six configurations; sources and gaps i
 | 3. Submodels and field dictionary | Design v0.2, proposal. [Design](designs/aas-submodels.md) |
 | 4. Instances and validation | Complete. [Validation](experiments/aas-instance-validation.md) |
 | 5. Reuse check | Held-out C3 and industrial C4 done; request grid and mutation test done; factory case pending |
-| 6. Manuscript | Submitted to INDIN 2027, track TT5, as INDIN27-000069 on 11 December 2026; the submitted PDF was replaced the same day by the run-7 revision (`paper/` `da7a8b2`) and can be edited until 12 January 2027; notification due 16 February 2027 |
+| 6. Manuscript | Submitted to INDIN 2027, track TT5, as INDIN27-000069 on 11 December 2026; the submitted PDF was replaced the same day by the revision with run 7 and capability ontologies (`paper/` `78f1b58`) and can be edited until 12 January 2027; notification due 16 February 2027 |
 
 ## Key decisions
 
@@ -51,6 +51,7 @@ Four public cases on three platforms with six configurations; sources and gaps i
 
 ## Next steps and blockers
 
+- Map task classes and condition concepts to a CSS capability ontology so the query can match by subsumption. [Capability ontologies](LANDSCAPE.md#capability-ontologies)
 - Await the INDIN decision (16 February 2027); if accepted, camera-ready with PDF eXpress by 2 March 2027, otherwise revise the eight-page version for ETFA 2027.
 - Confirm with Markus Rentschler the venue of Rentschler et al. (2026), cited as EI2N 2026 while the extended-version file is named IN4PL2026.
 - Before any preprint: co-author consent on version, author data and license; an arXiv build check; direct searches in Google Scholar and IEEE Xplore.
