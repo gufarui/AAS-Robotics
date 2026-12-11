@@ -1,6 +1,6 @@
 # Experiment: AAS instance validation
 
-Status: **Completed**. Current run `2026-12-10-run6`. [Design](../designs/aas-submodels.md) · [Project status](../CONTEXT.md)
+Status: **Running** (run 7 planned 11 December 2026; results below are run 6). Current run `2026-12-10-run6`. [Design](../designs/aas-submodels.md) · [Project status](../CONTEXT.md)
 
 ## Question
 
@@ -54,6 +54,14 @@ Source facts are listed in each case module (`src/humanoid_aas/cases/`); details
 | Q14 | Motion tracking, C3 physical, simulation requested | EVIDENCE_MISMATCH | Physical record on the wrong environment; simulation records on another configuration |
 
 Interface checks: I1 GR00T into C2b → INCOMPATIBLE (G1-scoped signals). I2 XSoma into C2b → COMPATIBLE. I3 whole-body controller in C1 → INCOMPLETE (output dimension unknown). I4 UnifoLM-WLA into C2b and I7 xr_teleoperate IK into C2b → INCOMPATIBLE (relative versus absolute end-effector poses; an adapter is needed). I5 GR00T in C1 → COMPATIBLE. I6 GEAR-SONIC in place of C1's whole-body controller → INCOMPATIBLE (body-29 signals have no counterpart).
+
+## Run 7 plan
+
+Planned 11 December 2026, before any run-7 code, to answer two review concerns: the 14 queries were chosen by the designer, and no case comes from an industrial site.
+
+- **C4, second held-out case.** Humanoid HMND 01 wheeled Alpha in tote handling at the Siemens Erlangen electronics factory, modeled only from the [Siemens press release of 16 April 2026](https://press.siemens.com/global/en/pressrelease/siemens-and-humanoid-bring-physical-ai-factory-floor-deploying-humanoids-industrial) against the run-6 dictionary and query code (`schema.py`, `builder.py`, `query.py` unchanged). Counted as in C3: vocabulary versus structural changes. Expected verdicts Q15–Q17 are written in `tests/test_cases.py` before the first query.
+- **Request grid.** Every configuration × every task class × both environment kinds × {no condition, and for tasks whose declarations or records name a numeric concept: 0.25, 1, 3, 5}. Reported: verdict counts, requests the declaration-only check accepts, and how many of those the query does not answer EVIDENCED. No expected verdicts; the grid replaces hand-picked requests.
+- **Mutation test.** For each evidence record, a probe request built from the record itself (its task, tested configuration, environment, and the midpoint of each tested range) must first match. Each applicable key is then mutated in a copy of the store: tested configuration, environment kind, each known tested software version, each tested range moved off the probe value. Criterion: every mutant turns that record into a mismatch on the mutated key; the declaration-only check, which reads no evidence, answers every mutant as before.
 
 ## Interpretation and limitations
 

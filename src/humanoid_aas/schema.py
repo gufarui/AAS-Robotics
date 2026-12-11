@@ -24,7 +24,7 @@ def proj(name: str) -> str:
 # Controlled vocabularies (project extension). Extending one is a schema change.
 ENUMS: dict[str, tuple[str, ...]] = {
     "EnvironmentKind": ("simulation", "physical"),
-    "LocomotionMode": ("legged-whole-body", "legged-stationary", "fixed-base"),
+    "LocomotionMode": ("legged-whole-body", "legged-stationary", "fixed-base", "wheeled"),
     "EndEffectorType": ("parallel-gripper", "dexterous-hand", "none"),
     "LayerRole": ("task-policy", "whole-body-controller", "locomotion-policy", "arm-controller",
                   "trajectory-generator", "motion-tracking-policy"),
@@ -48,6 +48,7 @@ TASKS = {
     "BimanualGrasp": proj("task/BimanualGrasp"),
     "BimanualBinCarry": proj("task/BimanualBinCarry"),
     "WholeBodyMotionTracking": proj("task/WholeBodyMotionTracking"),
+    "ToteHandling": proj("task/ToteHandling"),   # held-out C4, 2026-12-11
 }
 
 # Concepts used in capability properties and evidence conditions, with their SI unit.

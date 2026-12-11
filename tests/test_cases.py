@@ -17,6 +17,12 @@ OUTSIDE_DECLARED_RANGE for Q6, ACCEPTED for the other eleven.
 Added 2026-12-10 before running (run 6): the interface check also compares frame and rate where both
 sides declare one. Only end-effector state signals declare a frame (pelvis on both sides) and no signal
 declares a rate, so I1-I7 keep their expected verdicts.
+
+Added 2026-12-11 before the first C4 query (run 7): C4, the Humanoid HMND 01 wheeled Alpha at Siemens
+Erlangen, held out like C3. Its one record is physical and vendor-reported with an undisclosed software
+version, so Q15 and Q17 are EVIDENCED_INCOMPLETE (Q17 also asks for a payload the record does not
+report) and Q16, a simulation request, is EVIDENCE_MISMATCH. The declaration-only check accepts all
+three. The mutation test expects every applicable mutant to turn its record into a mismatch.
 """
 
 import tempfile
@@ -26,7 +32,7 @@ import pytest
 
 from humanoid_aas import io
 from humanoid_aas.builder import SchemaViolation, build
-from humanoid_aas.cases import common, g1_gr00t, g1_sonic, r1_xsoma
+from humanoid_aas.cases import common, g1_gr00t, g1_sonic, hmnd_siemens, r1_xsoma
 from humanoid_aas.query import Request, Store, check_interface, declaration_check, query
 
 C1 = g1_gr00t.CONFIG_ID
@@ -34,6 +40,7 @@ C2A = r1_xsoma.C2A_ID
 C2B = r1_xsoma.C2B_ID
 C3 = g1_sonic.CONFIG_ID
 C3S = g1_sonic.SIM_CONFIG_ID
+C4 = hmnd_siemens.CONFIG_ID
 
 QUERIES = [
     ("Q1", Request("TabletopPickAndPlace", C1, "simulation"), "EVIDENCED_INCOMPLETE"),
@@ -55,6 +62,10 @@ QUERIES = [
     ("Q12", Request("VelocityCommandedLocomotion", C2A, "simulation", {"PayloadMass": 1.0}), "EVIDENCED"),
     ("Q13", Request("VelocityCommandedLocomotion", C2A, "simulation", {"PayloadMass": 0.25}), "EVIDENCED"),
     ("Q14", Request("WholeBodyMotionTracking", C3, "simulation"), "EVIDENCE_MISMATCH"),
+    # Held-out case C4, expectations written before its first query run (2026-12-11).
+    ("Q15", Request("ToteHandling", C4, "physical"), "EVIDENCED_INCOMPLETE"),
+    ("Q16", Request("ToteHandling", C4, "simulation"), "EVIDENCE_MISMATCH"),
+    ("Q17", Request("ToteHandling", C4, "physical", {"PayloadMass": 10.0}), "EVIDENCED_INCOMPLETE"),
 ]
 
 DECLARATION_ONLY = {"Q3": "NOT_OFFERED", "Q11": "NOT_OFFERED", "Q6": "OUTSIDE_DECLARED_RANGE"}
@@ -70,9 +81,12 @@ INTERFACES = [
 ]
 
 
+ALL_SHELLS = common.PLATFORMS + g1_gr00t.SHELLS + r1_xsoma.SHELLS + g1_sonic.SHELLS + hmnd_siemens.SHELLS
+
+
 @pytest.fixture(scope="module")
 def stores():
-    b = build(common.PLATFORMS + g1_gr00t.SHELLS + r1_xsoma.SHELLS + g1_sonic.SHELLS)
+    b = build(ALL_SHELLS)
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "cases.aasx"
         io.write_aasx(b.store, p)
@@ -166,3 +180,13 @@ def test_interface_frame_and_rate_synthetic():
     assert r.verdict == "INCOMPATIBLE"
     assert any("EEState: frame" in p for p in r.problems)
     assert any("HeadImage: rate" in p for p in r.problems)
+
+
+def test_mutations_detected():
+    """Run 7: every applicable mutant of every evidence record is detected on the mutated key, and the
+    declaration-only check answers every mutant as for the unmutated store."""
+    from humanoid_aas.mutation import mutation_test
+    res = mutation_test(ALL_SHELLS)
+    assert res["probes_matching"] == res["records"]
+    assert res["detected"] == res["mutants"] > 0
+    assert res["declaration_only_changed"] == 0
