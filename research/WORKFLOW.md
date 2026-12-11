@@ -7,7 +7,8 @@ Start with verification, design, experimentation, interpretation, or writing as 
 - Each fact has one home in the table below. Other files link to it and do not repeat its content or numbers.
 - Records hold the current state. Replace outdated text instead of appending to it, and delete what no longer applies. Git keeps the history, so change history does not go into the records.
 - Keep entries short. One or two sentences per decision, status item, or next step are usually enough. Record what a later session needs to continue, not how the current turn went.
-- Results of a review, whether of a manuscript, code, or a design, are not kept as a document. Each adopted item becomes a change to the reviewed work. Each declined item with a lasting reason becomes a key decision, and each open item becomes a next step.
+- Key decisions belong to the user. Before recording one, state it to the user and record it only after they explicitly agree. Suggestions the user has not taken up, from the agent or from an outside review, are left out of the records.
+- Results of a review, whether of a manuscript, code, or a design, are not kept as a document. Each adopted item becomes a change to the reviewed work, and an item the user accepted but that is not yet done becomes a next step. Declined and unanswered items are dropped.
 
 ## File creation rules
 
@@ -17,7 +18,7 @@ Start with verification, design, experimentation, interpretation, or writing as 
 
 | Output | Location and content |
 | --- | --- |
-| Goal, plan, status, blockers, next steps, and key decisions | `research/CONTEXT.md`. A key decision records what was decided, by whom if not the agent, and why, in one or two sentences. Revise or remove a decision when it is overturned. |
+| Goal, plan, status, blockers, next steps, and key decisions | `research/CONTEXT.md`. A key decision records what the user decided and why, in one or two sentences, once the user has agreed to record it. Revise or remove a decision when it is overturned. |
 | Literature review, technology selection, research gap, or novelty finding | In `research/LANDSCAPE.md`, use one section per question. Record the question, search date and scope, current conclusion, conditions, decisive sources, and evidence gaps. Keep detailed reading notes in Zotero after collection. |
 | Actionable research plan, method choice, or technical design | In `research/designs/<topic>.md`, record the problem, constraints, candidates, recommendation and reasoning, implementation boundaries, and a way to verify or falsify the choice. Indicate the document's proposal or adoption status. |
 | Experiment plan or results | In `research/experiments/<experiment>.md`, record the question, controls, variables, sample, criteria, and status. Update the same record with the results, limitations, and verification details. |

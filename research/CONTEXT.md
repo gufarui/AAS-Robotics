@@ -19,7 +19,7 @@ Three public cases on two platforms with five configurations; sources and gaps i
 
 ## Environment
 
-- Manuscript of record: the ETFA 2027 Overleaf project "Modelling of Humanoid Robots with Asset Administration Shells" (Fang Gu, Markus Rentschler, Emre Selbuz), regular paper, IEEEtran. Overleaf refuses Git access for this project, so `paper/` is a local mirror synced by hand in the browser. Venue limits: [LANDSCAPE](LANDSCAPE.md#etfa-venue-conventions).
+- Manuscript: ETFA 2027 regular paper (Fang Gu, Markus Rentschler, Emre Selbuz), IEEEtran, eight pages. `paper/` is a Git checkout of the Overleaf project [6b1bc64ddf1b46f42757666b](https://www.overleaf.com/project/6b1bc64ddf1b46f42757666b) (`git pull` / `git push` to sync); the earlier project 6b19707ab09fad2aa5669535 has no Git access and is no longer synced. Venue limits: [LANDSCAPE](LANDSCAPE.md#etfa-venue-conventions).
 - Repository: public [gufarui/AAS-Robotics](https://github.com/gufarui/AAS-Robotics), public sources only. History before 10 December 2026 and run 1 are in the private repository `gufarui/AAS-Robotics-private`; the first public history (commits `144fbc3` to `6357be7`, tags `etfa2027-draft1` to `draft3`, referenced by runs 2–5) is a Git bundle in `~/Desktop/AAS-Robotics-history-backup/`.
 - Zotero collection `AAS-Robotics` (key `S36GU7YJ`). Automatic additions: off. Pending proposals: add da Silva et al. (2026) and Richard et al. (ETFA 2025), both cited in the manuscript. [Novelty check](LANDSCAPE.md#closest-prior-work-and-novelty)
 
@@ -44,11 +44,9 @@ Three public cases on two platforms with five configurations; sources and gaps i
 - Payload is a continuous quantity, so the C2a evaluation covers 0–3 kg (project lead, 10 Dec 2026).
 - The manuscript states what the model and checks do and carries no limitations section or disclaimer passages; open gaps appear as next steps in the conclusion (project lead, 10 Dec 2026).
 - Manuscript style: American spelling, requirements R1–R6, robots always written Unitree R1 and Unitree G1 (project lead).
-- Left to the co-authors or owners: title change, arXiv posting, and a license file.
 
 ## Next steps and blockers
 
 - Ask Markus Rentschler and Emre Selbuz to review the draft, especially the contribution scope, the `CapabilityRealizedBy` adaptation, and the product-level proposals.
-- Open manuscript revisions: move `HumanoidClassification` and `StabilityAndSafety` out of the conclusion; redesign Fig. 1 (draw `TestedConfiguration`, end references at the shell border, separate relation lanes, larger labels, takeaway caption); shorten the generic half of the first introduction paragraph so the running example comes earlier; use "Task class" consistently in Table IV; turn next step (vi) into two recommendations to IDTA.
 - Before any preprint: co-author consent on version, author data and license; an arXiv build check; verifying the OPC 40010-1 reference and the IDTA template versions and URLs in the bibliography; direct searches in Google Scholar and IEEE Xplore.
 - Independent request sets and a factory case.
