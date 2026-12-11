@@ -68,7 +68,7 @@ Interface checks: I1 GR00T into C2b → INCOMPATIBLE (G1-scoped signals). I2 XSo
 
 | Run | Code | Result | Change | Output |
 | --- | --- | --- | --- | --- |
-| `2026-12-10-run6` | `25cffb4` + `code.diff` (committed as `751308f`) | 21 / 21 | Frame and rate compared; empty `specificAssetIds` omitted from the AASX | [run6](../../results/aas-instance-validation/2026-12-10-run6/) |
+| `2026-12-10-run6` | `c8eb844` + `code.diff`, committed as `939b9eb` (`25cffb4` in `results.json` predates a history rewrite that only removed review text) | 21 / 21 | Frame and rate compared; empty `specificAssetIds` omitted from the AASX | [run6](../../results/aas-instance-validation/2026-12-10-run6/) |
 | `2026-12-10-run5` | `3ba9a83` + `code.diff` | 21 / 21 | Declaration-only comparison added | [run5](../../results/aas-instance-validation/2026-12-10-run5/) |
 | `2026-12-10-run4` | `15aeb72` | 21 / 21 | C2a tested range back to 0–3 kg | [run4](../../results/aas-instance-validation/2026-12-10-run4/) |
 | `2026-12-10-run3` | `3738f56` | 21 / 21 | C1 controller corrected, C3 split into two configurations, representations compared, Q13–Q14 added | [run3](../../results/aas-instance-validation/2026-12-10-run3/) |
