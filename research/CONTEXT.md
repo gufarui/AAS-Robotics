@@ -33,7 +33,7 @@ Four public cases on three platforms with six configurations; sources and gaps i
 | 3. Submodels and field dictionary | Design v0.2, proposal. [Design](designs/aas-submodels.md) |
 | 4. Instances and validation | Complete. [Validation](experiments/aas-instance-validation.md) |
 | 5. Reuse check | Held-out C3 and industrial C4 done; request grid and mutation test done; factory case pending |
-| 6. Manuscript | Submitted to INDIN 2027, track TT5, as INDIN27-000069 on 11 December 2026; the submitted PDF was replaced the same day by the revision with run 7 and capability ontologies (`paper/` `5f4dcee`) and can be edited until 12 January 2027; notification due 16 February 2027 |
+| 6. Manuscript | Submitted to INDIN 2027, track TT5, as INDIN27-000069 on 11 December 2026; the submitted PDF was last replaced on 12 December 2026 by Markus Rentschler's revision with a PRIME-6G section (`paper/` `c9ff0b5`) and can be edited until 12 January 2027; notification due 16 February 2027 |
 
 ## Key decisions
 
@@ -43,7 +43,7 @@ Four public cases on three platforms with six configurations; sources and gaps i
 - Cases and manuscript use public sources only (project lead, 10 Dec 2026).
 - `paper/` stays out of the public repository until the authors agree on a version; the public history was restarted without it (project lead, 10 Dec 2026).
 - Payload is a continuous quantity, so the C2a evaluation covers 0–3 kg (project lead, 10 Dec 2026).
-- The manuscript states what the model and checks do and carries no limitations section or disclaimer passages; open gaps appear as next steps in the conclusion (project lead, 10 Dec 2026).
+- The manuscript follows Markus Rentschler's revisions, including the PRIME-6G section and a one-sentence limitations note; edits to his text are limited to hard errors (project lead, 12 Dec 2026).
 - Submit first to INDIN 2027 as a six-page full paper, framed for Physical AI in industrial systems; ETFA 2027 is the fallback (project lead, 11 Dec 2026).
 - IDTA 02022 Wireless Communication stays in related work, Table I and the next steps, not in the model, because no case has wireless-link data (project lead, 11 Dec 2026).
 - AI-use statement: Claude polished the language of the whole manuscript, corrected grammar and wording, and revised the figures (project lead, 11 Dec 2026).

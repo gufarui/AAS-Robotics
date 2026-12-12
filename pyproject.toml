@@ -2,6 +2,7 @@
 name = "humanoid-aas"
 version = "0.2.0"
 description = "AAS model for humanoid robot configurations, capabilities and evidence"
+license = "MIT"
 requires-python = ">=3.10"
 dependencies = ["basyx-python-sdk==2.2.0"]
 

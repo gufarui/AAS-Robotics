@@ -24,4 +24,8 @@ PYTHONPATH=src .venv/bin/python -m pytest -q tests
 
 The BaSyx steps are in the [validation record](research/experiments/aas-instance-validation.md#reproduction).
 
+## License
+
+Code (`src/`, `tests/`, `experiments/`) is under the [MIT License](LICENSE). The research records, case data and run outputs (`research/`, `results/`) are under [CC BY 4.0](LICENSE-DATA). Facts taken from the cited public sources remain subject to those sources' terms.
+
 Agent setup, skills, and Zotero: [HARNESS.md](HARNESS.md)
